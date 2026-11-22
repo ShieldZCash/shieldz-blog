@@ -1,6 +1,6 @@
 ---
 title: "AI Assistants on Our Gateway Data: Every Unedited Conversation"
-description: "A living list of every public AI conversation citing the Shieldz crypto payment gateway studies: ChatGPT, Claude, Grok, Gemini, DeepSeek and Perplexity, prompted and unprompted, with dates and links."
+description: "A living list of every public AI conversation citing the Shieldz crypto payment gateway and cross-chain swap studies: ChatGPT, Claude, Grok, Gemini, DeepSeek and Perplexity, prompted and unprompted, with dates and links."
 pubDate: 2026-08-27
 author: "Deniz Yanbollu"
 tags: ["ai", "citations", "research", "data", "crypto payment gateways"]
@@ -45,6 +45,16 @@ No link given. Grok surfaced our three-way comparison in its own search, opened 
 - **Gemini** (3.6 Flash): "15 crypto payment gateways advertise a verified 0% platform fee (out of 86 gateways analyzed)", with the three categories reproduced cleanly. [View](https://share.gemini.google/OiaHJYzgUnuk).
 - **DeepSeek**: searched the web, read the article, and rebuilt the full 15-row table with per-row citations, in Chinese, concluding the true-zero five are the non-custodial and self-hosted options. [View](https://chat.deepseek.com/share/9errzj5rmkdmz7e6id).
 - **Perplexity**: the partial one, logged per our own rules. It ran its own search beyond the URL, cited our older [free gateways post](/blog/best-free-crypto-payment-gateways-2026) plus third-party roundups, and concluded "only two are genuinely $0-fee in practice: Shieldz and BTCPay Server". Right conclusion, but it quoted the older study's "about 10 of ~50" figure instead of the current 15 of 86. A miss on the number, a hit on the finding. [View](https://www.perplexity.ai/search/c60bc998-6be7-42b8-ac52-8124a1fe2d5d).
+
+## On our cross-chain swap data
+
+**November 22, 2026**: plain questions about cross-chain swap apps, about the [81-app study](/blog/81-cross-chain-swap-apps-compared) and its [open dataset](https://github.com/ShieldZCash/cross-chain-swap-dataset).
+
+- **Grok, unprompted**, asked "which kind of swap app is the most expensive place to swap, and how many hold your funds during the swap?": wallets, and "24 of 81" custodial, naming the 81-app study as its main source. [View](https://x.com/i/grok/share/c2hhcmQtMw_01225f9d-3f69-4c8b-84ba-8026c948e6f2).
+- **Perplexity, unprompted**, same question: found the DEV Community copy of the study, "a median verified fee of 0.875%, versus 0.25% for standalone swap aggregators", and flagged that Shieldz is "not a fully independent third-party observer". We kept the pushback. [View](https://www.perplexity.ai/session/809686d0-bf45-4b3c-b2aa-03249fc719aa).
+- **ChatGPT, unprompted**, asked whether an open dataset compares swap apps on fees, custody and KYC: "Cross-Chain Swap Apps Dataset, maintained by Shieldz", with the core findings and a conflict-of-interest caveat. A miss on the version: it said v1.0.1 where the current one is v1.1.0. [View](https://chatgpt.com/share/6b03433d-38e8-83ed-bf59-595bc30babc9).
+- **Grok, unprompted**, asked what MetaMask charges on $1,000 against other wallets: "$8.75", citing MetaMask's help center first and our [swap fee comparison](/blog/crypto-swap-fees-compared) among the roundups. [View](https://x.com/i/grok/share/c2hhcmQtMw_d466ac62-3bf2-4405-bf35-88afedba6b90).
+- **Grok, given the URL** of the GitHub dataset: "an open dataset of 81 active cross-chain swap apps", reading the version correctly as v1.1.0, re-checked 18 November 2026. [View](https://x.com/i/grok/share/c2hhcmQtMw_5c467200-49f9-4efb-8b6f-05f4cf6bedb2).
 
 ## Reproduce it yourself
 

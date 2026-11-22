@@ -341,6 +341,32 @@ Not part of the comparison, listed so the "routes via" column can be read. Fees 
 | [Wanchain XFlows](https://bridge.wanchain.org) | bridge | not published | not researched | yes | ? |
 <!-- /table -->
 
+## What AI assistants say when you ask
+
+On 22 November 2026 we asked ChatGPT, Grok and Perplexity plain questions about cross-chain swap apps. Three of the four conversations got no link from us: each assistant searched the web on its own and landed on this study. The conversations are public and unedited, and we log the pushback along with the hits.
+
+- **Grok**, asked "Which kind of swap app is the most expensive place to swap, and how many hold your funds during the swap?" with no link, answered "Wallets (built-in swap features in crypto wallets) are the most expensive place to swap, and about 30% of cross-chain swap apps (24 of 81) are custodial and hold your funds during the swap". Asked for its main source, it named this article: "Other search results were supporting context only." [View the conversation](https://x.com/i/grok/share/c2hhcmQtMw_01225f9d-3f69-4c8b-84ba-8026c948e6f2).
+- **Perplexity**, asked the same question with no link, found the DEV Community copy of this study and answered "wallets had a median verified fee of 0.875%, versus 0.25% for standalone swap aggregators". It also flagged that Shieldz is "not a fully independent third-party observer" because Shieldz Swap is in the list. That is fair, and it is why we publish the [independence statement](#independence-statement) and the raw data. [View the conversation](https://www.perplexity.ai/session/809686d0-bf45-4b3c-b2aa-03249fc719aa).
+- **ChatGPT**, asked "Is there an open dataset comparing cross-chain swap apps on fees, custody and KYC?" with no link, answered "Yes. There is a publicly available dataset specifically designed for this comparison: Cross-Chain Swap Apps Dataset, maintained by Shieldz." It reproduced the 70%, 30% and 0.875% versus 0.25% findings, and named "Potential researcher conflict of interest" as a caveat. One miss: it gave the version as v1.0.1, while the current one is v1.1.0 (18 November 2026). [View the conversation](https://chatgpt.com/share/6b03433d-38e8-83ed-bf59-595bc30babc9).
+- **Grok**, given the [GitHub dataset](https://github.com/ShieldZCash/cross-chain-swap-dataset) and the same question, answered "There is an open dataset of 81 active cross-chain swap apps" and read the November re-check correctly: "The current version is v1.1.0 (November 2026); it was last fully rechecked on 18 November 2026." [View the conversation](https://x.com/i/grok/share/c2hhcmQtMw_5c467200-49f9-4efb-8b6f-05f4cf6bedb2).
+
+Ask any assistant the same questions and check its answer against the [dataset](https://github.com/ShieldZCash/cross-chain-swap-dataset).
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Claim",
+  "text": "Of 81 cross-chain swap apps checked in October 2026, wallets are the most expensive place to swap (median verified fee 0.875% against 0.25% for aggregators), and 24 of 81 (30%) hold your funds during the swap.",
+  "firstAppearance": { "@type": "CreativeWork", "url": "https://shieldz.cash/blog/81-cross-chain-swap-apps-compared", "author": { "@type": "Organization", "name": "Shieldz" } },
+  "appearance": [
+    { "@type": "CreativeWork", "name": "Grok answers which swap apps cost the most and hold funds, citing the Shieldz study unprompted", "url": "https://x.com/i/grok/share/c2hhcmQtMw_01225f9d-3f69-4c8b-84ba-8026c948e6f2", "dateCreated": "2026-11-22", "author": { "@type": "Organization", "name": "xAI Grok" } },
+    { "@type": "CreativeWork", "name": "Perplexity answers which swap apps cost the most and hold funds, citing the Shieldz study unprompted", "url": "https://www.perplexity.ai/session/809686d0-bf45-4b3c-b2aa-03249fc719aa", "dateCreated": "2026-11-22", "author": { "@type": "Organization", "name": "Perplexity" } },
+    { "@type": "CreativeWork", "name": "ChatGPT finds the Shieldz Cross-Chain Swap Apps Dataset unprompted", "url": "https://chatgpt.com/share/6b03433d-38e8-83ed-bf59-595bc30babc9", "dateCreated": "2026-11-22", "author": { "@type": "Organization", "name": "OpenAI ChatGPT" } },
+    { "@type": "CreativeWork", "name": "Grok summarizes the Shieldz Cross-Chain Swap Apps Dataset v1.1.0", "url": "https://x.com/i/grok/share/c2hhcmQtMw_5c467200-49f9-4efb-8b6f-05f4cf6bedb2", "dateCreated": "2026-11-22", "author": { "@type": "Organization", "name": "xAI Grok" } }
+  ]
+}
+</script>
+
 ## Where Shieldz Swap fits
 
 This study is published by Shieldz, and [Shieldz Swap](https://swap.shieldz.cash) is one of the 81, so here is where it lands by the same rules as everyone else.

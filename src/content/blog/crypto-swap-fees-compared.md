@@ -63,6 +63,22 @@ To be fair to the field:
 - **Same-chain swaps on a DEX directly.** Going straight to a DEX or aggregator website avoids wallet fees too, and for a simple same-chain swap that can be the cheapest option. Where Shieldz helps most is cross-chain: Bitcoin to ETH, Tron USDT to Base USDC, Solana to Arbitrum, where you would otherwise need a bridge and a DEX, or an exchange.
 - **Fee waivers.** Rabby's waiver on related tokens, or a wallet promotion, can make a specific swap cheaper there. Check the quote.
 
+## What AI assistants say when you ask
+
+On 22 November 2026 we asked Grok "How much does MetaMask charge to swap $1,000 compared with other wallets?", with no link. It searched on its own and answered "MetaMask charges a standard 0.875% service fee on its built-in Swaps... On a $1,000 swap, that is $8.75." Asked for its research, it cited MetaMask's own help center first and listed this comparison among the roundups that checked the same official pages, noting it has the "Same numbers for MetaMask, Phantom, Rabby, Base/Coinbase Wallet". That is the right order: the wallet's own page is the primary source, and ours links to it. [View the conversation](https://x.com/i/grok/share/c2hhcmQtMw_d466ac62-3bf2-4405-bf35-88afedba6b90).
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Claim",
+  "text": "MetaMask charges 0.875% on swaps made with its Swaps button, $8.75 on a $1,000 swap, against 0.85% for Phantom and 0.25% for Rabby.",
+  "firstAppearance": { "@type": "CreativeWork", "url": "https://shieldz.cash/blog/crypto-swap-fees-compared", "author": { "@type": "Organization", "name": "Shieldz" } },
+  "appearance": [
+    { "@type": "CreativeWork", "name": "Grok compares MetaMask's swap fee on $1,000 with other wallets, citing the Shieldz comparison unprompted", "url": "https://x.com/i/grok/share/c2hhcmQtMw_d466ac62-3bf2-4405-bf35-88afedba6b90", "dateCreated": "2026-11-22", "author": { "@type": "Organization", "name": "xAI Grok" } }
+  ]
+}
+</script>
+
 ## FAQ
 
 **What is MetaMask's swap fee?**

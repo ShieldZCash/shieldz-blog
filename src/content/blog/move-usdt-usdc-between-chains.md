@@ -71,6 +71,8 @@ An exchange can move stablecoins between chains too: deposit on one network, wit
 
 If you run a business and want to be paid in one stablecoin on one chain no matter what your customers hold, that is what the [Shieldz payment gateway](/blog/how-to-accept-usdt-payments) does at checkout, with no platform fee.
 
+Moving from Tron to Solana specifically? See [how to move USDT from Tron to Solana](/blog/move-usdt-tron-to-solana), with live quotes at 100, 1,000 and 10,000 USDT and a comparison with Rango.
+
 ## FAQ
 
 **Can I send USDT from Tron (TRC-20) to an Ethereum (ERC-20) address?**

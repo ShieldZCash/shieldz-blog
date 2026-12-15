@@ -68,6 +68,8 @@ What it doesn't have is a subscription plan engine. For monthly SaaS billing you
 
 For the wider field, see the [best free crypto payment gateways](/blog/best-free-crypto-payment-gateways-2026), or our three-way [NOWPayments vs BTCPay Server vs CoinGate](/blog/nowpayments-vs-btcpay-vs-coingate) comparison.
 
+Looking past these two? Our [BlockBee alternatives](/blog/blockbee-alternatives) roundup compares five options on fees, custody and KYC, including two at $0.
+
 ## FAQ
 
 **Is BlockBee or NOWPayments better for SaaS billing?**

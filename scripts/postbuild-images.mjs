@@ -37,6 +37,16 @@ for (const page of pages) {
     return `${pre}${base}.png${post}`;
   });
 
+  // Wrap the banner's static fee so the live-fee script below can update it.
+  html = html.replace(/(<span class="sub"[^>]*>Any coin, any chain · )0\.15% fee( · no account<\/span>)/, '$1<span class="sz-live-fee">0.15% fee</span>$2');
+
+  // Live swap fee: pages with the swap banner fetch the current fee from
+  // swap.shieldz.cash/v1/fees and update every .sz-live-fee (a promo can make
+  // it 0%). The static "0.15% fee" stays as the fallback when the fetch fails.
+  if (html.includes('class="sz-live-fee"') && !html.includes("swap.shieldz.cash/v1/fees")) {
+    html = html.replace("</body>", `<script>fetch("https://swap.shieldz.cash/v1/fees").then(function(r){return r.ok?r.json():null}).then(function(f){if(!f||typeof f.bps!=="number")return;var t=f.bps===0?(f.promo_until?"0% fee until "+new Date(f.promo_until).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"}):"0% fee"):(f.bps/100).toFixed(2)+"% fee";document.querySelectorAll(".sz-live-fee").forEach(function(e){e.textContent=t})}).catch(function(){})</script></body>`);
+  }
+
   // Collect content images (charts + screenshots only, skip UI chrome)
   const imgs = [];
   for (const m of html.matchAll(/<img[^>]+src="(\/blog\/(?:img|charts|og)\/[^"]+\.(?:png|webp|jpg))"[^>]*>/g)) {
@@ -44,7 +54,10 @@ for (const page of pages) {
     const alt = m[0].match(/alt="([^"]*)"/)?.[1] ?? "";
     if (!imgs.some((i) => i.src === m[1])) imgs.push({ src: m[1], alt });
   }
-  if (imgs.length === 0) continue;
+  if (imgs.length === 0) {
+    writeFileSync(page.path, html); // keep the live-fee script on image-less pages
+    continue;
+  }
   imagesByUrl.set(page.url, imgs);
 
   // 2. ImageObject JSON-LD with license + credit

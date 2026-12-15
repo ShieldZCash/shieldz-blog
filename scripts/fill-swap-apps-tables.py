@@ -5,13 +5,20 @@ Everything between `<!-- table:NAME -->` and `<!-- /table -->` (and the
 `<!-- jsonld -->` block) is regenerated from public/data/cross-chain-swaps-2026.json,
 so a monthly update is: copy the new JSON in, rerun this, rerun the chart script.
 It also sets each chart <img>'s width/height from the SVG it points at.
-Run from the blog root: python3 scripts/fill-swap-apps-tables.py
+Run from the blog root: python3 scripts/fill-swap-apps-tables.py [path/to/post.md]
 """
 import json
 import re
 from pathlib import Path
 
-POST = Path("src/content/blog/81-cross-chain-swap-apps-compared.md")
+import sys
+
+# Which edition to fill (default: the original October post).
+POST = Path(sys.argv[1] if len(sys.argv) > 1 else "src/content/blog/81-cross-chain-swap-apps-compared.md")
+# The edition's month ("October 2026"), from the post's own pubDate.
+import datetime
+_pub = re.search(r"^pubDate: (\d{4}-\d{2}-\d{2})", POST.read_text(), re.M).group(1)
+EDITION = datetime.date.fromisoformat(_pub).strftime("%B %Y")
 d = json.loads(Path("public/data/cross-chain-swaps-2026.json").read_text())
 apps = d["apps"]
 protocols = d.get("protocols", [])
@@ -56,7 +63,7 @@ def protocol_table():
 
 def inactive_table():
     rows = [(a, "app") for a in apps if a["status"] == "inactive"] + [(a, "protocol") for a in protocols if a["status"] == "inactive"]
-    out = ["| Name | Kind | What we found (10 October 2026) |", "|---|---|---|"]
+    out = ["| Name | Kind | What we found (first checked 10 October 2026) |", "|---|---|---|"]
     for a, kind in sorted(rows, key=lambda r: r[0]["name"].lower()):
         out.append(f"| {cell(a['name'])} | {kind} | {cell(a['status_note'])} |")
     return "\n".join(out)
@@ -64,7 +71,7 @@ def inactive_table():
 
 FAQ = [
     ("Which cross-chain swap app has the lowest fees?",
-     "Of the 24 apps compared in October 2026 that state a fixed fee we could verify, the lowest are Coin98 and KyberSwap at 0.1% (Coin98 only on tokens its bridge lists) and Shieldz Swap at 0.15%. Fifteen more, including Uniswap, Backpack and Rango, say they add no fee of their own; their cost is whatever the route charges, so compare quotes."),
+     f"Of the {d['counts']['verified']} apps compared in {EDITION} that state a fixed fee we could verify, the lowest are Coin98 and KyberSwap at 0.1% (Coin98 only on tokens its bridge lists) and Shieldz Swap at 0.15%. {d['summary']['fee_route_only']} more, including Uniswap, Backpack and Rango, say they add no fee of their own; their cost is whatever the route charges, so compare quotes."),
     ("How much does MetaMask charge for cross-chain swaps?",
      "0.875% per bridge or cross-chain swap, according to MetaMask's support page. Phantom charges 0.85%, Zerion 0.67% and the Base app up to 1%."),
     ("Are cross-chain swaps safe?",
@@ -80,7 +87,7 @@ def jsonld():
     faq = {"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in FAQ]}
     items = sorted(active, key=lambda a: a["name"].lower())
-    lst = {"@context": "https://schema.org", "@type": "ItemList", "name": f"{len(items)} cross-chain swap apps compared (October 2026)",
+    lst = {"@context": "https://schema.org", "@type": "ItemList", "name": f"{len(items)} cross-chain swap apps compared ({EDITION})",
            "numberOfItems": len(items), "itemListOrder": "https://schema.org/ItemListUnordered",
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": a["name"], "url": a["url"]} for i, a in enumerate(items)]}
     return "\n".join(f'<script type="application/ld+json">\n{json.dumps(o, indent=2, ensure_ascii=False)}\n</script>' for o in (faq, lst, dataset_ld()))

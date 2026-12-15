@@ -14,6 +14,10 @@ export function getStaticPaths() {
 }
 
 const { app } = Astro.props;
+const shieldz = verifiedApps().find((a) => isPublisher(a));
+// Our own app, offered only where it is actually cheaper and holds funds no
+// more than this one does; labelled as ours, never mixed into the data.
+const offerOwn = shieldz && !isPublisher(app) && shieldz.fee_pct < app.fee_pct;
 const url = `${SITE}/blog/swap-apps/${app.slug}`;
 const edition = monthYear(DATA.updated);
 const cat = CATEGORY[app.category] ?? { one: app.category, many: app.category };
@@ -51,6 +55,12 @@ const faq = [
     q: `Does ${app.name} require KYC?`,
     a: `${kycText[app.kyc] ?? app.kyc}.`.replace(/^./, (c) => c.toUpperCase()),
   },
+  ...(app.alternatives.length
+    ? [{
+        q: `What is a cheaper alternative to ${app.name} for cross-chain swaps?`,
+        a: `Among apps with a verified fee that hold your funds no more than ${app.name} does: ${app.alternatives.map((b) => `${b.name} (${pct(b.fee_pct)}${isPublisher(b) ? ", run by Shieldz, the publisher of this data" : ""})`).join(", ")}. Compare the amount you receive on a real quote, since route costs differ.`,
+      }]
+    : []),
   {
     q: `Is ${app.name} cheaper than other swap apps?`,
     a: `It ranks ${rankText} of the ${app.total} apps whose cross-chain fee we could verify. The median of those is ${pct2(app.overallMedian)}; the median for ${cat.many} is ${pct2(app.catMedian)}.`,
@@ -73,6 +83,17 @@ const ld = [
     "@type": "FAQPage",
     mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   },
+  ...(isPublisher(app)
+    ? [{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": `${url}#page`,
+        url,
+        name: title,
+        about: { "@id": "https://swap.shieldz.cash/#app" },
+        isPartOf: { "@id": "https://shieldz.cash/blog/81-cross-chain-swap-apps-compared-december-2026#dataset" },
+      }]
+    : []),
   {
     "@context": "https://schema.org",
     "@type": "Claim",
@@ -139,6 +160,7 @@ const ld = [
 
     {app.alternatives.length > 0 && (
       <>
+        <h2>Cheaper alternatives to {app.name}</h2>
         <p>Verified apps that charge less and hold your funds no more than {app.name} does:</p>
         <ul>
           {app.alternatives.map((b) => (
@@ -155,6 +177,19 @@ const ld = [
       A lower stated fee is not the whole cost: the route underneath (a bridge or swap protocol) and the exchange rate
       it gets can cost more than the app's own fee. Compare the amount you receive, not the percentage.
     </p>
+
+    {offerOwn && (
+      <aside class="own-app">
+        <p class="own-label">Our app</p>
+        <p>
+          <strong>Shieldz Swap</strong> charges {pct(shieldz.fee_pct)} ({usd(shieldz.feeOn1000)} on $1,000) against {app.name}'s {pct(app.fee_pct)},
+          is non-custodial with no account or KYC, and compares NEAR Intents, Chainflip, Relay and more on every quote, so you see the amount you
+          receive before you sign. It is run by Shieldz, which publishes this data.
+          {" "}<a href={`https://swap.shieldz.cash/?utm_source=blog&utm_medium=own-app&utm_campaign=swap-apps-${app.slug}`}>Get a quote</a>
+          {" "}&middot; <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/swap-apps/shieldz-swap`}>its row in the data</a>
+        </p>
+      </aside>
+    )}
 
     <h2>FAQ</h2>
     {faq.map(({ q, a }) => (

@@ -110,6 +110,8 @@ def dataset_ld():
     return {
         "@context": "https://schema.org",
         "@type": "Dataset",
+        # Stable id other sites point at (swap.shieldz.cash's #app node cites it).
+        "@id": d["canonical"] + "#dataset",
         "name": f"{d['dataset']}: cross-chain swap apps compared",
         "alternateName": "Cross-Chain Swap Apps Dataset",
         "description": description[:4900],

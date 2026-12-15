@@ -2,6 +2,7 @@
 // Hub for the per-app pages: every verified cross-chain swap fee in one table,
 // cheapest first, with an ItemList so the set reads as one collection.
 import Base from "../../layouts/Base.astro";
+import SwapBanner from "../../components/SwapBanner.astro";
 import { DATA, STUDY_URL, REPO, SITE, CATEGORY, verifiedApps, isPublisher, pct, pct2, usd, longDate, monthYear } from "../../lib/swapApps.js";
 
 const apps = verifiedApps();
@@ -32,6 +33,8 @@ const ld = [
   <article>
     <h1>{title}</h1>
     <p class="meta">Shieldz swap dataset v{DATA.version} &middot; {longDate(DATA.updated)}</p>
+    <SwapBanner slug={"swap-apps"} />
+
     <p>
       <strong>
         Of {DATA.summary.n_active} active cross-chain swap apps, {apps.length} publish a fee we could check against their own terms. The

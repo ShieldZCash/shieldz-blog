@@ -3,6 +3,7 @@
 // charge to swap across chains, and does it hold my funds?" in one place,
 // built from the open dataset row. See src/lib/swapApps.js.
 import Base from "../../layouts/Base.astro";
+import SwapBanner from "../../components/SwapBanner.astro";
 import {
   DATA, STUDY_URL, REPO, SITE, CATEGORY, verifiedApps, isPublisher,
   pct, pct2, usd, longDate, monthYear, custodyText, kycText,
@@ -96,6 +97,8 @@ const ld = [
     <p class="meta">
       Shieldz swap dataset v{DATA.version} &middot; row checked {longDate(app.checked)}
     </p>
+
+    <SwapBanner slug={`swap-apps-${app.slug}`} />
 
     <p><strong>{answer}</strong></p>
 

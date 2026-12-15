@@ -79,6 +79,8 @@ On 22 November 2026 we asked Grok "How much does MetaMask charge to swap $1,000 
 }
 </script>
 
+Each of the 23 apps with a verified fee also has its own page with the source, custody, KYC and cheaper alternatives: [cross-chain swap fees by app](/blog/swap-apps). The headline number each month is the [Cross-Chain Swap Cost Index](/blog/cross-chain-swap-cost-index), 0.50% in December 2026.
+
 ## FAQ
 
 **What is MetaMask's swap fee?**

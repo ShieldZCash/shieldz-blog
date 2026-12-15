@@ -5,6 +5,8 @@
 //    wrapping <a href="...svg"> is left alone: the vector stays one click away.
 // 2. Injects an ImageObject JSON-LD graph per post (CC BY 4.0 license +
 //    credit) so embeds elsewhere are license-clear and credit back to us.
+// 2b. Adds an "Embed this chart" box under each chart: copy-paste HTML that
+//    shows the PNG and carries the CC BY credit link back to the page.
 // 3. Rewrites dist/sitemap-0.xml with <image:image> entries per page, feeding
 //    Google/Bing image search the same PNGs the page actually shows.
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
@@ -35,6 +37,19 @@ for (const page of pages) {
     if (!existsSync(join(DIST, base.replace("/blog/", "") + ".png"))) return m;
     swapped++;
     return `${pre}${base}.png${post}`;
+  });
+
+  // 1b. "Embed this chart" under each chart paragraph (once per chart).
+  const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const embedded = new Set();
+  html = html.replace(/<(p|figure)\b[^>]*>(?:(?!<\/\1>)[\s\S])*?<img[^>]+src="(\/blog\/charts\/[a-z0-9-]+\.png)"[^>]*>(?:(?!<\/\1>)[\s\S])*?<\/\1>/g, (para, _tag, src) => {
+    if (embedded.has(src)) return para;
+    embedded.add(src);
+    const alt = (para.match(/alt="([^"]*)"/)?.[1] ?? "").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+    const snippet =
+      `<figure><a href="${page.url}"><img src="${SITE}${src}" alt="${alt.replace(/"/g, "&quot;")}" style="max-width:100%"></a>` +
+      `<figcaption>Chart: <a href="${page.url}">Shieldz</a>, CC BY 4.0</figcaption></figure>`;
+    return `${para}<details class="embed"><summary>Embed this chart</summary><textarea readonly rows="4" onclick="this.select()">${esc(snippet)}</textarea><p>Free to reuse under CC BY 4.0 with the credit link.</p></details>`;
   });
 
   // Wrap the banner's static fee so the live-fee script below can update it.

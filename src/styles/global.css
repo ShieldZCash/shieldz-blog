@@ -66,3 +66,8 @@ blockquote { border-left: 3px solid var(--accent); margin: 22px 0; padding: 4px 
 
 footer.site { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; font-family: var(--mono); }
 footer.site a { color: var(--ink-2); }
+
+details.embed { margin: -10px 0 22px; font-size: 13px; color: var(--ink-2); }
+details.embed summary { cursor: pointer; font-family: var(--mono); }
+details.embed textarea { width: 100%; font: 12px/1.4 var(--mono); margin-top: 6px; resize: vertical; }
+details.embed p { margin: 4px 0 0; }

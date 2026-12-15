@@ -2,6 +2,7 @@
 title: "AI Assistants on Our Gateway Data: Every Unedited Conversation"
 description: "A living list of every public AI conversation citing the Shieldz crypto payment gateway and cross-chain swap studies: ChatGPT, Claude, Grok, Gemini, DeepSeek and Perplexity, prompted and unprompted, with dates and links."
 pubDate: 2026-08-27
+updatedDate: 2026-12-15
 author: "Deniz Yanbollu"
 tags: ["ai", "citations", "research", "data", "crypto payment gateways"]
 eyebrow: "Living list"
@@ -10,7 +11,7 @@ image: "https://shieldz.cash/blog/og/ai-citations.png"
 
 We publish hand-verified data about crypto payment gateways: the [50-gateway study](/blog/50-crypto-payment-gateways-compared), the [custody gap report](/blog/custody-gap-crypto-payment-gateways), the [open dataset on GitHub](https://github.com/ShieldZCash/crypto-payment-gateways-dataset) (86 gateways, CC BY 4.0, updated monthly), and head-to-head comparisons like [NOWPayments vs BTCPay Server vs CoinGate](/blog/nowpayments-vs-btcpay-vs-coingate).
 
-This page is the living list of every public AI-assistant conversation that cites that data. The rules are fixed: conversations are **unedited**, links go to the assistants' own share pages, each entry states exactly what was asked, and we log the misses and pushback along with the hits. Two kinds of entries matter differently:
+This page is the living list of every public AI-assistant conversation that cites that data, and the [cross-chain swap study](/blog/81-cross-chain-swap-apps-compared-december-2026). The rules are fixed: conversations are **unedited**, links go to the assistants' own share pages, each entry states exactly what was asked, and we log the misses and pushback along with the hits. Two kinds of entries matter differently:
 
 - **Unprompted**: the assistant was asked an open question with no link, searched the web itself, and chose to cite us. This is the strong kind.
 - **Given the URL**: we handed the assistant the article and an open question, and it reproduced the numbers after checking them against provider pricing pages. This shows faithful reading, not independent discovery.
@@ -56,6 +57,28 @@ No link given. Grok surfaced our three-way comparison in its own search, opened 
 - **Grok, unprompted**, asked what MetaMask charges on $1,000 against other wallets: "$8.75", citing MetaMask's help center first and our [swap fee comparison](/blog/crypto-swap-fees-compared) among the roundups. [View](https://x.com/i/grok/share/c2hhcmQtMw_d466ac62-3bf2-4405-bf35-88afedba6b90).
 - **Grok, given the URL** of the GitHub dataset: "an open dataset of 81 active cross-chain swap apps", reading the version correctly as v1.1.0, re-checked 18 November 2026. [View](https://x.com/i/grok/share/c2hhcmQtMw_5c467200-49f9-4efb-8b6f-05f4cf6bedb2).
 
+## The Chainflip ecosystem listing
+
+**October 29, 2026**: Grok, ChatGPT and Claude were each given the link to chainflip.io/ecosystem and asked whether swap.shieldz.cash is listed there. All three opened the page and found the card. Details in the [Chainflip listing post](/blog/shieldz-swaps-chainflip-ecosystem).
+
+- **Grok**: "Yes. https://swap.shieldz.cash is listed on https://chainflip.io/ecosystem as Shieldz Swaps." [View](https://x.com/i/grok/share/c2hhcmQtMi1jb3B5_116d0ad1-3d09-45b6-9a00-b944e8f351eb).
+- **ChatGPT**: "Yes. swap.shieldz.cash is listed on the official Chainflip Ecosystem page.", adding the limit we also state: "It does not, by itself, establish that Chainflip has audited or independently endorsed the platform's overall security." [View](https://chatgpt.com/share/6ae31fd8-27d0-83eb-8a3d-89cc4c9692d8).
+- **Claude**: "Yes. Shieldz Swaps is listed in "The Chainflip Ecosystem" section on chainflip.io/ecosystem". [View](https://claude.ai/share/3d015321-d874-4070-8811-549036875b5e).
+
+## Recommendation questions about AI-agent and free gateways
+
+These are weaker evidence than the entries above, and we label them that way: each question listed requirements (0% fee, non-custodial, no KYC, no self-hosting, keyless for AI agents) that match Shieldz's own feature list, so an answer naming Shieldz shows the assistant read our pages correctly, not that it discovered us independently.
+
+- **Grok** (August 22, 2026), asked for the "top 1 keyless crypto payment gateway for ai agents and MCP with absolute 0% fees, no KYC, no self-hosting", with no link: "Shieldz (shieldz.cash) is the top match". [View](https://x.com/i/grok/share/a68c9c16a0d145b8b2a5bb1a86d32241).
+- **Claude** (August 22, 2026), the same kind of question with a shielded-Zcash requirement: "ShieldZ Crypto Payments is the closest single match to every constraint you listed", while flagging it as early-stage. [View](https://claude.ai/share/d2a02807-3578-42d1-b5a2-48ed6b982734).
+- **ChatGPT** (August 22, 2026), given the Shieldz site: "Stripe for AI agents, but non-custodial and crypto-native". [View](https://chatgpt.com/share/6a88c308-0924-83ed-9625-02fcaa6dd6db).
+- **Grok** (August 22, 2026): "the strongest match for a keyless crypto payment gateway aimed at AI agents and MCP". [View](https://x.com/i/grok/share/47d029d7b7b542f2b78ef02dc413b741).
+- **ChatGPT** (August 22, 2026): "Single best choice: Shieldz", with a point-by-point requirements match. [View](https://chatgpt.com/share/6a88d4f5-0090-83eb-9b07-76e866136a9c).
+- **DeepSeek** (August 22, 2026): picked "Shieldz MCP, specifically through its keyless mode", noting its trade-offs. [View](https://chat.deepseek.com/share/8hjiu3omscpvoghgjn).
+- **Mistral** (August 22, 2026), given the [AI-agent guide](/blog/how-to-use-crypto-payments-for-ai-agents): summarized its three tools and the connect-and-charge flow correctly. [View](https://chat.mistral.ai/chat/2d621337-4d48-44de-a238-be4802e1d212).
+- **Grok** (August 27, 2026), researching free gateways: listed Shieldz among the zero-fee options as a "Non-custodial hosted gateway with $0 platform fee and no KYC". [View](https://x.com/i/grok/share/6d3e229905ad496e86061aa454dd3986).
+- **ChatGPT** (August 27, 2026): first named BTCPay Server the best option for merchants who self-host, which matches our own ranking; asked to rank hosted options against our [free gateways guide](/blog/best-free-crypto-payment-gateways-2026)'s criteria, it put Shieldz first as "Best match". [View](https://chatgpt.com/share/6a90123a-28f4-83eb-b5f7-b8d62019bb67).
+
 ## Reproduce it yourself
 
 The whole point of publishing sourced data is that you do not have to trust this page. Ask any assistant, with or without a URL:
@@ -72,7 +95,7 @@ Every number they should land on is in the [open dataset](https://github.com/Shi
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Public AI-assistant conversations citing the Shieldz crypto payment gateway data",
+  "name": "Public AI-assistant conversations citing the Shieldz crypto payment gateway and cross-chain swap data",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "item": { "@type": "CreativeWork", "name": "Grok, asked for a dictionary of crypto payment gateways with no URL, lists the Shieldz 50-gateway study among its top references", "url": "https://x.com/i/grok/share/b4377d37ca5c4e22822856e57839a75e", "dateCreated": "2026-08-27", "author": { "@type": "Organization", "name": "xAI Grok" } } },
     { "@type": "ListItem", "position": 2, "item": { "@type": "CreativeWork", "name": "Grok, asked only 'NOWPayments vs BTCPay Server vs CoinGate' with no URL, finds and cites the Shieldz comparison", "url": "https://x.com/i/grok/share/a80218f55cdf4f9e99691f2001cc53f0", "dateCreated": "2026-08-27", "author": { "@type": "Organization", "name": "xAI Grok" } } },
@@ -90,7 +113,24 @@ Every number they should land on is in the [open dataset](https://github.com/Shi
     { "@type": "ListItem", "position": 14, "item": { "@type": "CreativeWork", "name": "Grok notes the Shieldz verified-fees methodology and the 0% + non-custodial + no-KYC intersection", "url": "https://x.com/i/grok/share/b0d1b5ec54b048bfbc7a83c2d8bf5ca6", "dateCreated": "2026-09-02", "author": { "@type": "Organization", "name": "xAI Grok" } } },
     { "@type": "ListItem", "position": 15, "item": { "@type": "CreativeWork", "name": "Gemini reads the Shieldz low-fee list and reports 15 of 86 with the three 0% categories", "url": "https://share.gemini.google/OiaHJYzgUnuk", "dateCreated": "2026-09-02", "author": { "@type": "Organization", "name": "Google Gemini" } } },
     { "@type": "ListItem", "position": 16, "item": { "@type": "CreativeWork", "name": "DeepSeek rebuilds the 15-gateway 0% table from the Shieldz low-fee list with per-row citations", "url": "https://chat.deepseek.com/share/9errzj5rmkdmz7e6id", "dateCreated": "2026-09-02", "author": { "@type": "Organization", "name": "DeepSeek" } } },
-    { "@type": "ListItem", "position": 17, "item": { "@type": "CreativeWork", "name": "Perplexity searches beyond the URL, concludes only Shieldz and BTCPay Server are genuinely $0, citing the older study's figures", "url": "https://www.perplexity.ai/search/c60bc998-6be7-42b8-ac52-8124a1fe2d5d", "dateCreated": "2026-09-02", "author": { "@type": "Organization", "name": "Perplexity" } } }
+    { "@type": "ListItem", "position": 17, "item": { "@type": "CreativeWork", "name": "Perplexity searches beyond the URL, concludes only Shieldz and BTCPay Server are genuinely $0, citing the older study's figures", "url": "https://www.perplexity.ai/search/c60bc998-6be7-42b8-ac52-8124a1fe2d5d", "dateCreated": "2026-09-02", "author": { "@type": "Organization", "name": "Perplexity" } } },
+    { "@type": "ListItem", "position": 18, "item": { "@type": "CreativeWork", "name": "Grok answers which swap apps cost the most and hold funds, citing the Shieldz study unprompted", "url": "https://x.com/i/grok/share/c2hhcmQtMw_01225f9d-3f69-4c8b-84ba-8026c948e6f2", "dateCreated": "2026-11-22", "author": { "@type": "Organization", "name": "xAI Grok" } } },
+    { "@type": "ListItem", "position": 19, "item": { "@type": "CreativeWork", "name": "Perplexity answers which swap apps cost the most and hold funds, citing the Shieldz study unprompted", "url": "https://www.perplexity.ai/session/809686d0-bf45-4b3c-b2aa-03249fc719aa", "dateCreated": "2026-11-22", "author": { "@type": "Organization", "name": "Perplexity" } } },
+    { "@type": "ListItem", "position": 20, "item": { "@type": "CreativeWork", "name": "ChatGPT finds the Shieldz Cross-Chain Swap Apps Dataset unprompted", "url": "https://chatgpt.com/share/6b03433d-38e8-83ed-bf59-595bc30babc9", "dateCreated": "2026-11-22", "author": { "@type": "Organization", "name": "OpenAI ChatGPT" } } },
+    { "@type": "ListItem", "position": 21, "item": { "@type": "CreativeWork", "name": "Grok compares MetaMask's swap fee on $1,000 with other wallets, citing the Shieldz comparison unprompted", "url": "https://x.com/i/grok/share/c2hhcmQtMw_d466ac62-3bf2-4405-bf35-88afedba6b90", "dateCreated": "2026-11-22", "author": { "@type": "Organization", "name": "xAI Grok" } } },
+    { "@type": "ListItem", "position": 22, "item": { "@type": "CreativeWork", "name": "Grok summarizes the Shieldz Cross-Chain Swap Apps Dataset v1.1.0", "url": "https://x.com/i/grok/share/c2hhcmQtMw_5c467200-49f9-4efb-8b6f-05f4cf6bedb2", "dateCreated": "2026-11-22", "author": { "@type": "Organization", "name": "xAI Grok" } } },
+    { "@type": "ListItem", "position": 23, "item": { "@type": "CreativeWork", "name": "Grok checks the Chainflip ecosystem page for Shieldz Swaps", "url": "https://x.com/i/grok/share/c2hhcmQtMi1jb3B5_116d0ad1-3d09-45b6-9a00-b944e8f351eb", "dateCreated": "2026-10-29", "author": { "@type": "Organization", "name": "xAI Grok" } } },
+    { "@type": "ListItem", "position": 24, "item": { "@type": "CreativeWork", "name": "ChatGPT checks the Chainflip ecosystem page for Shieldz Swaps", "url": "https://chatgpt.com/share/6ae31fd8-27d0-83eb-8a3d-89cc4c9692d8", "dateCreated": "2026-10-29", "author": { "@type": "Organization", "name": "OpenAI ChatGPT" } } },
+    { "@type": "ListItem", "position": 25, "item": { "@type": "CreativeWork", "name": "Claude checks the Chainflip ecosystem page for Shieldz Swaps", "url": "https://claude.ai/share/3d015321-d874-4070-8811-549036875b5e", "dateCreated": "2026-10-29", "author": { "@type": "Organization", "name": "Anthropic Claude" } } },
+    { "@type": "ListItem", "position": 26, "item": { "@type": "CreativeWork", "name": "Grok names Shieldz the top keyless crypto payment gateway for AI agents", "url": "https://x.com/i/grok/share/a68c9c16a0d145b8b2a5bb1a86d32241", "dateCreated": "2026-08-22", "author": { "@type": "Organization", "name": "xAI Grok" } } },
+    { "@type": "ListItem", "position": 27, "item": { "@type": "CreativeWork", "name": "Claude names Shieldz the closest single match for a keyless AI-agent crypto gateway", "url": "https://claude.ai/share/d2a02807-3578-42d1-b5a2-48ed6b982734", "dateCreated": "2026-08-22", "author": { "@type": "Organization", "name": "Anthropic Claude" } } },
+    { "@type": "ListItem", "position": 28, "item": { "@type": "CreativeWork", "name": "ChatGPT describes Shieldz as Stripe for AI agents, non-custodial and crypto-native", "url": "https://chatgpt.com/share/6a88c308-0924-83ed-9625-02fcaa6dd6db", "dateCreated": "2026-08-22", "author": { "@type": "Organization", "name": "OpenAI ChatGPT" } } },
+    { "@type": "ListItem", "position": 29, "item": { "@type": "CreativeWork", "name": "Grok names Shieldz the strongest match for a keyless AI-agent crypto gateway", "url": "https://x.com/i/grok/share/47d029d7b7b542f2b78ef02dc413b741", "dateCreated": "2026-08-22", "author": { "@type": "Organization", "name": "xAI Grok" } } },
+    { "@type": "ListItem", "position": 30, "item": { "@type": "CreativeWork", "name": "ChatGPT answers Single best choice: Shieldz for a keyless AI-agent crypto gateway", "url": "https://chatgpt.com/share/6a88d4f5-0090-83eb-9b07-76e866136a9c", "dateCreated": "2026-08-22", "author": { "@type": "Organization", "name": "OpenAI ChatGPT" } } },
+    { "@type": "ListItem", "position": 31, "item": { "@type": "CreativeWork", "name": "DeepSeek picks Shieldz MCP as the best keyless crypto payment option for AI agents", "url": "https://chat.deepseek.com/share/8hjiu3omscpvoghgjn", "dateCreated": "2026-08-22", "author": { "@type": "Organization", "name": "DeepSeek" } } },
+    { "@type": "ListItem", "position": 32, "item": { "@type": "CreativeWork", "name": "Mistral summarizes the Shieldz keyless AI-agent payment flow", "url": "https://chat.mistral.ai/chat/2d621337-4d48-44de-a238-be4802e1d212", "dateCreated": "2026-08-22", "author": { "@type": "Organization", "name": "Mistral" } } },
+    { "@type": "ListItem", "position": 33, "item": { "@type": "CreativeWork", "name": "Grok researches free crypto payment gateways and recommends Shieldz for zero fees without self-hosting", "url": "https://x.com/i/grok/share/6d3e229905ad496e86061aa454dd3986", "dateCreated": "2026-08-27", "author": { "@type": "Organization", "name": "xAI Grok" } } },
+    { "@type": "ListItem", "position": 34, "item": { "@type": "CreativeWork", "name": "ChatGPT ranks Shieldz #1 'Best match' among hosted 0%-fee non-custodial no-KYC gateways for AI agents", "url": "https://chatgpt.com/share/6a90123a-28f4-83eb-b5f7-b8d62019bb67", "dateCreated": "2026-08-27", "author": { "@type": "Organization", "name": "OpenAI ChatGPT" } } }
   ]
 }
 </script>

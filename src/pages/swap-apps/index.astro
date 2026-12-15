@@ -1,0 +1,68 @@
+---
+// Hub for the per-app pages: every verified cross-chain swap fee in one table,
+// cheapest first, with an ItemList so the set reads as one collection.
+import Base from "../../layouts/Base.astro";
+import { DATA, STUDY_URL, REPO, SITE, CATEGORY, verifiedApps, isPublisher, pct, pct2, usd, longDate, monthYear } from "../../lib/swapApps.js";
+
+const apps = verifiedApps();
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const edition = monthYear(DATA.updated);
+const title = `Cross-Chain Swap Fees: ${apps.length} Apps With a Verified Fee (${edition})`;
+const description =
+  `Every cross-chain swap app whose fee we could verify, cheapest first: fee on $1,000, custody and KYC, ` +
+  `from the open Shieldz dataset v${DATA.version}. Median ${pct2(apps[0].overallMedian)}.`;
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: title,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    numberOfItems: apps.length,
+    itemListElement: apps.map((a, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: `${a.name}: ${pct(a.fee_pct)}`,
+      url: `${SITE}/blog/swap-apps/${a.slug}`,
+    })),
+  },
+];
+---
+
+<Base title={title.length <= 60 ? title : `Cross-Chain Swap Fees by App (${edition})`} headline={title} description={description} type="article" pubDate={new Date("2026-12-15T00:00:00Z")} updatedDate={new Date(DATA.updated + "T00:00:00Z")} image={`${SITE}/blog/og/81-cross-chain-swap-apps-compared-december-2026.png`} extraLd={ld}>
+  <article>
+    <h1>{title}</h1>
+    <p class="meta">Shieldz swap dataset v{DATA.version} &middot; {longDate(DATA.updated)}</p>
+    <p>
+      <strong>
+        Of {DATA.summary.n_active} active cross-chain swap apps, {apps.length} publish a fee we could check against their own terms. The
+        median is {pct2(apps[0].overallMedian)}, about {usd(10 * apps[0].overallMedian)} on $1,000; wallets charge the most.
+      </strong>{" "}
+      Each app links to its own page with the source, custody, KYC and cheaper alternatives. The other {DATA.summary.n_active - apps.length} apps, whose
+      fee could not be verified, are in the <a href={STUDY_URL}>full comparison</a>.
+    </p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>App</th><th>Type</th><th>Fee</th><th>On $1,000</th><th>Custody</th><th>KYC</th></tr>
+      </thead>
+      <tbody>
+        {apps.map((a, i) => (
+          <tr>
+            <td>{i + 1}</td>
+            <td><a href={`${base}/swap-apps/${a.slug}`}>{a.name}</a>{isPublisher(a) && "*"}</td>
+            <td>{CATEGORY[a.category]?.one ?? a.category}</td>
+            <td>{pct(a.fee_pct)}</td>
+            <td>{usd(a.feeOn1000)}</td>
+            <td>{a.custody}</td>
+            <td>{a.kyc}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>
+      * Shieldz Swap is our own app; Shieldz publishes this dataset and holds its own row to the same rules. Data:
+      <a href={REPO}>GitHub</a> (CC BY 4.0), <a href={`${base}/data/cross-chain-swaps-2026.json`}>JSON</a>,
+      <a href={`${base}/data/cross-chain-swaps-2026.csv`}>CSV</a>. Network fees and the route's own costs come on top of
+      every fee here. See also the monthly <a href={`${base}/cross-chain-swap-cost-index`}>Cross-Chain Swap Cost Index</a>.
+    </p>
+  </article>
+</Base>

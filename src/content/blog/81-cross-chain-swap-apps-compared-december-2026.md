@@ -193,6 +193,8 @@ Cross-chain apps disappear more often than their listings do. Of the apps and pr
 
 Two of these are worth a warning. **Ctrl Wallet** (formerly XDEFI) returns a normal-looking page and an HTTP 200, so automated link checkers still list it as live; the page itself says the wallet shut down on 19 August 2026. And **Hop Protocol's** old domain, hop.exchange, now serves an unrelated gambling site. If you have an old bookmark to any of these, delete it: a lapsed domain is a phishing domain waiting to happen. Your funds in a dead *wallet* are still yours if you have the recovery phrase; import it into any compatible wallet.
 
+Each of the 23 apps with a verified fee also has its own page with the source, custody, KYC and cheaper alternatives: [cross-chain swap fees by app](/blog/swap-apps). The headline number each month is the [Cross-Chain Swap Cost Index](/blog/cross-chain-swap-cost-index), 0.50% in December 2026.
+
 ## The full list: all 81 apps
 
 Each table is sorted by fee, lowest first. Fees link to the page they were read from. A fee in italics with an asterisk was found but could not be verified (stale, contradicted or "starting from"); "not certain" means the app claims no fee of its own, so the cost is set by the route or partner and is only known from a quote; "not published" means we found no rate at all. The quote in the app is always the final word.

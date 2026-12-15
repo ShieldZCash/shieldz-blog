@@ -7,6 +7,9 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
+    // Last substantive update (data re-check, corrected numbers). Feeds
+    // dateModified in the BlogPosting JSON-LD and the sitemap lastmod.
+    updatedDate: z.coerce.date().optional(),
     author: z.string().default("Deniz Yanbollu"),
     tags: z.array(z.string()).default([]),
     ogImage: z.string().optional(),

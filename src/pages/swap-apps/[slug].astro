@@ -1,0 +1,173 @@
+---
+// One page per verified cross-chain swap app: the answer to "what does <app>
+// charge to swap across chains, and does it hold my funds?" in one place,
+// built from the open dataset row. See src/lib/swapApps.js.
+import Base from "../../layouts/Base.astro";
+import {
+  DATA, STUDY_URL, REPO, SITE, CATEGORY, verifiedApps, isPublisher,
+  pct, pct2, usd, longDate, monthYear, custodyText, kycText,
+} from "../../lib/swapApps.js";
+
+export function getStaticPaths() {
+  return verifiedApps().map((app) => ({ params: { slug: app.slug }, props: { app } }));
+}
+
+const { app } = Astro.props;
+const url = `${SITE}/blog/swap-apps/${app.slug}`;
+const edition = monthYear(DATA.updated);
+const cat = CATEGORY[app.category] ?? { one: app.category, many: app.category };
+const own = isPublisher(app);
+const vsMedian =
+  app.fee_pct > app.overallMedian ? "above" : app.fee_pct < app.overallMedian ? "below" : "at";
+const rankText = app.tied
+  ? `tied for #${app.rank} cheapest`
+  : app.rank === 1 ? "the cheapest" : `#${app.rank} cheapest`;
+const answer =
+  `${app.name} charges ${pct(app.fee_pct)} on a cross-chain swap, about ${usd(app.feeOn1000)} on $1,000, ` +
+  `on top of network fees. It is ${app.custody}, with ${app.kyc === "none" ? "no KYC" : app.kyc === "risk-based" ? "risk-based KYC" : "KYC"}. ` +
+  `Checked ${longDate(app.checked)} against ${app.name}'s own published terms.`;
+const claimText =
+  `${app.name} charges a ${pct(app.fee_pct)} fee on cross-chain swaps (${usd(app.feeOn1000)} on $1,000) and is ${app.custody}, ` +
+  `as checked on ${app.checked} in the Shieldz cross-chain swap dataset v${DATA.version}.`;
+
+const title = `${app.name} Cross-Chain Swap Fee, Custody and KYC (${edition})`;
+const feeLabel = /swap$/i.test(app.name) ? `${app.name} Fee` : `${app.name} Swap Fee`;
+const seoTitle = title.length <= 60 ? title : `${feeLabel}: ${pct(app.fee_pct)} (${edition})`;
+const description =
+  `${app.name} charges ${pct(app.fee_pct)} per cross-chain swap (${usd(app.feeOn1000)} on $1,000), is ${app.custody} ` +
+  `and ranks ${rankText} of ${app.total} apps with a verified fee. Source and date included.`;
+
+const faq = [
+  {
+    q: `How much does ${app.name} charge for a cross-chain swap?`,
+    a: `${pct(app.fee_pct)} of the amount, about ${usd(app.feeOn1000)} on a $1,000 swap, plus blockchain network fees and any fee charged by the route underneath. ${app.fee_note || ""}`.trim(),
+  },
+  {
+    q: `Does ${app.name} hold my funds during a swap?`,
+    a: `${custodyText[app.custody] ?? app.custody}.`.replace(/^./, (c) => c.toUpperCase()),
+  },
+  {
+    q: `Does ${app.name} require KYC?`,
+    a: `${kycText[app.kyc] ?? app.kyc}.`.replace(/^./, (c) => c.toUpperCase()),
+  },
+  {
+    q: `Is ${app.name} cheaper than other swap apps?`,
+    a: `It ranks ${rankText} of the ${app.total} apps whose cross-chain fee we could verify. The median of those is ${pct2(app.overallMedian)}; the median for ${cat.many} is ${pct2(app.catMedian)}.`,
+  },
+];
+
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Shieldz", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog/` },
+      { "@type": "ListItem", position: 3, name: "Swap apps", item: `${SITE}/blog/swap-apps` },
+      { "@type": "ListItem", position: 4, name: app.name, item: url },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Claim",
+    text: claimText,
+    firstAppearance: { "@type": "CreativeWork", url, author: { "@type": "Organization", name: "Shieldz" } },
+  },
+];
+---
+
+<Base
+  title={seoTitle}
+  headline={title}
+  description={description}
+  type="article"
+  pubDate={new Date("2026-12-15T00:00:00Z")}
+  updatedDate={new Date(DATA.updated + "T00:00:00Z")}
+  image={`${SITE}/blog/og/81-cross-chain-swap-apps-compared-december-2026.png`}
+  extraLd={ld}
+>
+  <article>
+    <h1>{title}</h1>
+    <p class="meta">
+      Shieldz swap dataset v{DATA.version} &middot; row checked {longDate(app.checked)}
+    </p>
+
+    <p><strong>{answer}</strong></p>
+
+    {own && (
+      <blockquote>
+        <p>
+          <strong>Disclosure:</strong> this is our own product. Shieldz publishes the dataset this page is built from, and
+          Shieldz Swap is held to the same rules as every other row: the fee is the one on our public terms, and you can
+          check it against the <a href={REPO}>raw data</a>.
+        </p>
+      </blockquote>
+    )}
+
+    <h2>{app.name} at a glance</h2>
+    <table>
+      <tbody>
+        <tr><th>Type</th><td>{cat.one.replace(/^./, (c) => c.toUpperCase())}</td></tr>
+        <tr><th>Cross-chain swap fee</th><td>{pct(app.fee_pct)} ({usd(app.feeOn1000)} on $1,000), plus network fees</td></tr>
+        <tr><th>Fee details</th><td>{app.fee_note || "No further conditions stated."}</td></tr>
+        <tr><th>Custody</th><td>{custodyText[app.custody] ?? app.custody}</td></tr>
+        <tr><th>KYC</th><td>{kycText[app.kyc] ?? app.kyc}</td></tr>
+        <tr><th>Routes through</th><td>{app.routes_via}</td></tr>
+        {app.native_btc != null && <tr><th>Native Bitcoin</th><td>{app.native_btc ? "Yes" : "No"}</td></tr>}
+        {app.solana != null && <tr><th>Solana</th><td>{app.solana ? "Yes" : "No"}</td></tr>}
+        {app.status_note && <tr><th>Note</th><td>{app.status_note}</td></tr>}
+        <tr><th>Source</th><td><a href={app.source_url} rel="nofollow">{app.source_url.replace(/^https?:\/\//, "")}</a>, checked {longDate(app.checked)}</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How {app.name} compares</h2>
+    <p>
+      Of the {app.total} cross-chain swap apps whose fee we could check against their own published terms,
+      {app.name} is {rankText}, {vsMedian} the median of {pct2(app.overallMedian)}.
+      Among the {app.catCount} {app.catCount === 1 ? cat.one : cat.many} with a verified fee, the median is {pct2(app.catMedian)}.
+      The full ranking, with the {DATA.summary.n_active - app.total} apps whose fee could not be verified, is in the
+      <a href={STUDY_URL}>81-app comparison ({edition})</a>.
+    </p>
+
+    {app.alternatives.length > 0 && (
+      <>
+        <p>Verified apps that charge less and hold your funds no more than {app.name} does:</p>
+        <ul>
+          {app.alternatives.map((b) => (
+            <li>
+              <a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/swap-apps/${b.slug}`}>{b.name}</a>: {pct(b.fee_pct)}, {b.custody}
+              {isPublisher(b) && " (our own app)"}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
+    <p>
+      A lower stated fee is not the whole cost: the route underneath (a bridge or swap protocol) and the exchange rate
+      it gets can cost more than the app's own fee. Compare the amount you receive, not the percentage.
+    </p>
+
+    <h2>FAQ</h2>
+    {faq.map(({ q, a }) => (
+      <>
+        <p><strong>{q}</strong><br />{a}</p>
+      </>
+    ))}
+
+    <h2>About this data</h2>
+    <p>
+      This page is generated from one row of the <a href={REPO}>open cross-chain swap dataset</a> (CC BY 4.0,
+      v{DATA.version}, {longDate(DATA.updated)}), the same data behind the <a href={STUDY_URL}>81-app study</a>. A fee
+      counts as verified only when it is stated on the app's own page; the source is linked above. If {app.name} has
+      changed its fee or we got something wrong, <a href={`${REPO}/issues`}>open an issue</a> and the row is
+      re-checked. Shieldz publishes this dataset and runs Shieldz Swap, which appears in it under the same rules.
+    </p>
+    <p><a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/swap-apps`}>All {app.total} verified swap apps</a></p>
+  </article>
+</Base>

@@ -158,7 +158,7 @@ This applies to **all 15 instant exchanges**. ChangeNOW halts flagged swaps and 
 
 The exchange comparison sites are useful here. **Trocador** rates every partner exchange from A to D for KYC risk and refunds you if an exchange fails to deliver without a documented AML reason, except on D-rated exchanges. **SwapSpace** shows a KYC-likelihood indicator on each offer.
 
-If avoiding identity checks matters to you, prefer non-custodial routes: there is no deposit address for an operator to hold.
+If avoiding identity checks matters to you, prefer non-custodial routes: there is no deposit address for an operator to hold. All 30 apps that can hold a swap, and what their policies say, are listed in [Do crypto swap apps require KYC?](/blog/do-cross-chain-swap-apps-require-kyc)
 
 ## Finding 7: a few protocols carry the market
 

@@ -90,7 +90,7 @@ You do not need our dataset to check a single swap. Before you confirm:
 
 1. **Read the provider name on the quote.** Most wallets show it. A protocol name (THORChain, Chainflip, NEAR Intents, Relay, Across, deBridge, LI.FI) means a non-custodial route. An exchange name (Changelly, ChangeNOW, ChangeHero, SimpleSwap, SideShift, Godex, FixedFloat, Exolix, LetsExchange) means your coins go to that company first.
 2. **Look at what you are signing.** A non-custodial swap usually calls a contract or deposits into a protocol vault with a memo. A custodial one is a plain send to an address you have never seen, often with an order ID.
-3. **Check the terms for "AML" or "verification".** Instant exchanges keep the right to hold a flagged deposit until you pass KYC or accept a refund. All 15 instant exchanges in our dataset work this way, and so do the wallets that route through them: 10 of the 35 wallets have risk-based KYC for that reason.
+3. **Check the terms for "AML" or "verification".** Instant exchanges keep the right to hold a flagged deposit until you pass KYC or accept a refund. All 15 instant exchanges in our dataset work this way, and so do the wallets that route through them: 10 of the 35 wallets have risk-based KYC for that reason. Across all 81 apps the pattern is exact, see [do crypto swap apps require KYC?](/blog/do-cross-chain-swap-apps-require-kyc)
 4. **Compare the amount received, not the fee line.** When a wallet publishes no fee, the cost is in the rate. The only fair comparison is how much of the other coin arrives.
 
 <figure style="margin:28px 0">

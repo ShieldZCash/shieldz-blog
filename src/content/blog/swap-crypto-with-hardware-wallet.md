@@ -23,6 +23,8 @@ When you swap from a hardware wallet with Shieldz Swap, nothing about the device
 
 The service fee is a flat **0.15%**, the same on every route, and it is shown on every quote before you connect anything. For how the routing works in general, see the [Shieldz Swap launch guide](/blog/cross-chain-crypto-swap).
 
+The swap screen built into a hardware wallet's own app is not always this direct: Tangem sends every cross-chain swap to a custodial exchange, and Ledger Wallet and Trezor Suite mix exchanges into their route lists. The data is in [Is your wallet's swap custodial?](/blog/are-wallet-swaps-custodial)
+
 ## What each device can swap from
 
 The three devices connect in different ways and support different chains. Here is what Shieldz Swap can build and sign a payment for on each:

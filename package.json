@@ -8,7 +8,7 @@
     "og": "node scripts/gen-og.mjs",
     "prebuild": "node scripts/gen-og.mjs && node scripts/gen-chart-pngs.mjs",
     "build": "astro build",
-    "postbuild": "node scripts/postbuild-images.mjs",
+    "postbuild": "node scripts/postbuild-images.mjs && node scripts/postbuild-sitemap.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

@@ -56,7 +56,8 @@ export function verifiedApps() {
     // Cheaper verified apps that hold funds no more than this one does.
     const alternatives = sorted
       .filter((b) => b.name !== a.name && b.fee_pct < a.fee_pct && (a.custody === "custodial" || b.custody !== "custodial"))
-      .slice(0, 3);
+      .slice(0, 3)
+      .map((b) => ({ ...b, slug: slugify(b.name) }));
     return {
       ...a,
       slug: slugify(a.name),

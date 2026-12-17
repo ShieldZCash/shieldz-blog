@@ -135,7 +135,7 @@ Swapping from your own wallet through a non-custodial protocol is how decentrali
 
 ## Swap without a deposit address
 
-[Open Shieldz Swap](https://swap.shieldz.cash) with the wallet you already use: three non-custodial routes side by side, no account, and the amount you receive after every fee. More from the same data: [the wallets that hand swaps to exchanges](/blog/are-wallet-swaps-custodial), the monthly [Cross-Chain Swap Cost Index](/blog/cross-chain-swap-cost-index), and [how to swap from a hardware wallet](/blog/swap-crypto-with-hardware-wallet). Accepting crypto rather than swapping it? See [how to accept crypto payments without KYC](/blog/accept-crypto-payments-without-kyc).
+[Open Shieldz Swap](https://swap.shieldz.cash) with the wallet you already use: three non-custodial routes side by side, no account, and the amount you receive after every fee. Not sure which app fits? [Which cross-chain swap app should you use?](/blog/best-cross-chain-swap-app) More from the same data: [the wallets that hand swaps to exchanges](/blog/are-wallet-swaps-custodial), the monthly [Cross-Chain Swap Cost Index](/blog/cross-chain-swap-cost-index), and [how to swap from a hardware wallet](/blog/swap-crypto-with-hardware-wallet). Accepting crypto rather than swapping it? See [how to accept crypto payments without KYC](/blog/accept-crypto-payments-without-kyc).
 
 <script type="application/ld+json">
 {

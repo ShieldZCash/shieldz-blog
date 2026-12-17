@@ -42,6 +42,8 @@ The headline findings held. Custody did not move at all (45 non-custodial, 12 hy
 - **A handful of protocols carry the market.** THORChain is a named route in 15 apps, NEAR Intents in 10, Chainflip, LI.FI and Maya in 9 each.
 - **11 of the apps and protocols we started from are no longer working**, including Ctrl Wallet (shut down 19 August 2026) and Hop Protocol, whose old domain now serves a gambling site. None stopped working between October and December.
 
+Want the short version for your own swap? [Which cross-chain swap app should you use?](/blog/best-cross-chain-swap-app) turns these findings into a pick by use case, and the hourly [cost index](https://swap.shieldz.cash/fee-index) and [route status](https://swap.shieldz.cash/status) show today's prices and outages.
+
 ## Why this list has no protocols in it
 
 There are two layers in cross-chain swapping, and most comparisons mix them up.

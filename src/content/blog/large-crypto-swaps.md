@@ -86,6 +86,8 @@ OTC desks exist for a reason. They take the trade off the open market, can fill 
 
 For the common case, a few hundred thousand to a few million in major assets or stablecoins across chains, a non-custodial swap has real advantages. There's no account or onboarding, and no counterparty holds your funds. You can check the price yourself before you commit, and it settles in seconds to minutes. Our measurements above show where that holds up and where it does not.
 
+For one pair measured from $47 to $94,000, see [what a BTC to ZEC swap costs](/blog/swap-btc-to-zec#what-it-costs-to-swap-btc-to-zec).
+
 ## FAQ
 
 **What is the fee for a large swap on Shieldz Swap?**

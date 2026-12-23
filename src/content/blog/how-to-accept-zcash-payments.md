@@ -42,6 +42,8 @@ Zcash has two address types, and the distinction is the whole game.
 
 With a custodial processor, the customer's ZEC lands in the processor's wallet first, and you get paid out later. For a privacy coin this is doubly wrong: it inserts a third party that sees your revenue, and it recreates the exact freeze-and-hold risk that people chose Zcash to avoid. A [non-custodial crypto payment gateway](/blog/non-custodial-crypto-payment-gateway) settles the payment straight to your own Unified Address, so the privacy of the coin is not undone by the way you accept it. You can [verify the non-custodial claim yourself](https://shieldz.cash/verify).
 
+Need ZEC in the first place? See [how to swap BTC to ZEC without an exchange](/blog/swap-btc-to-zec).
+
 ## FAQ
 
 **Can I accept shielded (private) Zcash payments online?**

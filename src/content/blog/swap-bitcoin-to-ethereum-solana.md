@@ -81,6 +81,8 @@ For comparison, an exchange round trip means a deposit, a trading fee, a spread 
 
 The full list of risks is in the [risk disclosure](https://swap.shieldz.cash/risks).
 
+Going from bitcoin to Zcash instead? See [how to swap BTC to ZEC without an exchange](/blog/swap-btc-to-zec), with live costs by size.
+
 ## FAQ
 
 **Can I swap Bitcoin to Ethereum without an exchange?**

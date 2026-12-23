@@ -1,8 +1,7 @@
 // Charts for the ZEC swap post.
-// 1) zec-btc-routes.svg: BTC -> ZEC at 0.01 and 0.1 BTC, Maya vs NEAR Intents (measured)
-// 2) zec-swap-costs.svg: cheapest route's cost per pair, into and out of ZEC (measured)
-// Measurements: live swap.shieldz.cash/v1/quote/stream, 2026-11-10. Cost is measured
-// against one price snapshot from /v1/assets (ZEC $1,141.70, BTC $74,340, ETH $2,100.32).
+// zec-btc-cost-by-size.svg: total cost of BTC -> ZEC by size (measured)
+// Measurements: live swap.shieldz.cash/v1/quote, 2026-12-23 20:15 UTC, against Coinbase spot.
+// The November charts (zec-btc-routes, zec-swap-costs) stay in public/charts for old embeds.
 // Run: node scripts/gen-zec-swap-charts.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -38,40 +37,21 @@ function hbars(rows, { W, top, rowH, labelW, max, min = 0 }) {
 
 const pct = (v) => `${v.toFixed(2)}%`;
 
-/* 1. BTC -> ZEC, two sizes, two routes */
 {
   const rows = [
-    { name: "0.01 BTC via Maya", note: "0.64901961 ZEC, about 11 min", val: 0.32, good: true },
-    { name: "0.01 BTC via NEAR Intents", note: "0.64858870 ZEC, about 15 min", val: 0.39 },
-    { name: "0.1 BTC via NEAR Intents", note: "6.47933640 ZEC, about 15 min", val: 0.49, good: true },
-    { name: "0.1 BTC via Maya", note: "6.40440090 ZEC, about 12 min", val: 1.64 },
-  ].map((r) => ({ ...r, label: `${pct(r.val)} cost` }));
-  const W = 860, H = 360;
-  const body = hbars(rows, { W, top: 96, rowH: 56, labelW: 250, max: 1.7 });
-  writeFileSync("public/charts/zec-btc-routes.svg", frame(W, H,
-    "BTC to ZEC: Maya and NEAR Intents", "Same request, same minute. Shorter bar = more ZEC for your bitcoin. Green: the better route at each size.", "cost of the swap",
-    "Source: live Shieldz router quotes, 2026-11-10, against one price snapshot. All fees deducted, including the 0.15% Shieldz service fee.", body,
-    "BTC to ZEC quoted at the same moment. At 0.01 BTC, Maya delivers 0.64901961 ZEC (0.32% cost) and NEAR Intents 0.64858870 ZEC (0.39%). At 0.1 BTC, NEAR Intents delivers 6.47933640 ZEC (0.49%) and Maya 6.40440090 ZEC (1.64%)."));
-}
-
-/* 2. Cheapest route per pair */
-{
-  const rows = [
-    { name: "0.01 BTC to ZEC", note: "Maya", val: 0.32 },
-    { name: "0.1 BTC to ZEC", note: "NEAR Intents", val: 0.49 },
-    { name: "1 ETH to ZEC", note: "NEAR Intents", val: 0.51 },
-    { name: "100 USDC (Arbitrum) to ZEC", note: "NEAR Intents", val: 0.59 },
-    { name: "1,000 USDC (Arbitrum) to ZEC", note: "NEAR Intents", val: 0.27 },
-    { name: "500 USDT (Tron) to ZEC", note: "NEAR Intents", val: 0.35 },
-    { name: "2,000 USDT (Tron) to ZEC", note: "NEAR Intents", val: 0.29 },
-    { name: "1 ZEC to BTC", note: "NEAR Intents", val: 0.56 },
-    { name: "1 ZEC to USDC (Arbitrum)", note: "NEAR Intents", val: 0.52 },
-  ].map((r) => ({ ...r, good: true, label: pct(r.val) }));
+    { name: "0.001 BTC", note: "about $47", val: 0.99 },
+    { name: "0.003 BTC", note: "about $141", val: 0.65 },
+    { name: "0.01 BTC", note: "about $470", val: 0.59, good: true },
+    { name: "0.1 BTC", note: "about $4,700", val: 0.64, good: true },
+    { name: "0.5 BTC", note: "about $23,500", val: 0.64, good: true },
+    { name: "1 BTC", note: "about $47,000", val: 0.66, good: true },
+    { name: "2 BTC", note: "about $94,000", val: 0.68, good: true },
+  ].map((r) => ({ ...r, label: pct(r.val) }));
   const W = 860, top = 96, rowH = 52, H = top + rows.length * rowH + 44;
-  const body = hbars(rows, { W, top, rowH, labelW: 270, max: 0.65 });
-  writeFileSync("public/charts/zec-swap-costs.svg", frame(W, H,
-    "What a ZEC swap costs, by pair and size", "The best quote on each pair, measured against one price snapshot.", "cost of the swap",
-    "Source: live Shieldz router quotes, 2026-11-10. All fees deducted, incl. the 0.15% Shieldz fee. Send network fee excluded.", body,
-    "Cheapest route cost per pair: 0.01 BTC to ZEC 0.32% via Maya; 0.1 BTC to ZEC 0.49%; 1 ETH to ZEC 0.51%; 100 USDC to ZEC 0.59%; 1,000 USDC to ZEC 0.27%; 500 Tron USDT to ZEC 0.35%; 2,000 Tron USDT to ZEC 0.29%; 1 ZEC to BTC 0.56%; 1 ZEC to USDC 0.52%, all via NEAR Intents except the first."));
+  const body = hbars(rows, { W, top, rowH, labelW: 170, max: 1.05 });
+  writeFileSync("public/charts/zec-btc-cost-by-size.svg", frame(W, H,
+    "What a BTC to ZEC swap costs, by size", "Live quotes against the market price. Shorter bar = more ZEC for your bitcoin.", "total cost",
+    "Source: Shieldz Swap router, 2026-12-23, vs Coinbase spot. All fees included except your own network fee.", body,
+    `Total cost of swapping BTC to ZEC by size on 2026-12-23: ${rows.map((r) => `${r.name} ${r.label}`).join(", ")}.`));
 }
 console.log("ok");

@@ -39,7 +39,7 @@ Try a small amount first if you have never done this. Bitcoin transactions canno
 We asked the Shieldz router for quotes from 0.001 to 2 BTC on 2026-12-23, at about 20:15 UTC, and compared each one with the Coinbase spot prices at that moment (BTC near $47,000, ZEC near $722).
 
 <figure style="margin:28px 0">
-  <a href="/blog/charts/zec-btc-cost-by-size.svg"><img src="/blog/charts/zec-btc-cost-by-size.svg" alt="Total cost of swapping BTC to ZEC by size on 2026-12-23: 0.001 BTC 0.99%, 0.003 BTC 0.65%, 0.01 BTC 0.59%, 0.1 BTC 0.64%, 0.5 BTC 0.64%, 1 BTC 0.66%, 2 BTC 0.68%." width="860" height="504" loading="lazy" style="width:100%;height:auto;border-radius:16px"></a>
+  <a href="/blog/charts/btc-to-zec-cost-by-size.svg"><img src="/blog/charts/btc-to-zec-cost-by-size.svg" alt="Total cost of swapping BTC to ZEC by size on 2026-12-23: 0.001 BTC 0.99%, 0.003 BTC 0.65%, 0.01 BTC 0.59%, 0.1 BTC 0.64%, 0.5 BTC 0.64%, 1 BTC 0.66%, 2 BTC 0.68%." width="860" height="504" loading="lazy" style="width:100%;height:auto;border-radius:16px"></a>
   <figcaption style="font-size:13px;color:#949494;margin-top:8px">From 0.01 BTC up to 2 BTC, the cost stayed between 0.59% and 0.68%.</figcaption>
 </figure>
 

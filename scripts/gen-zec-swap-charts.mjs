@@ -1,5 +1,5 @@
 // Charts for the ZEC swap post.
-// zec-btc-cost-by-size.svg: total cost of BTC -> ZEC by size (measured)
+// btc-to-zec-cost-by-size.svg: total cost of BTC -> ZEC by size (measured)
 // Measurements: live swap.shieldz.cash/v1/quote, 2026-12-23 20:15 UTC, against Coinbase spot.
 // The November charts (zec-btc-routes, zec-swap-costs) stay in public/charts for old embeds.
 // Run: node scripts/gen-zec-swap-charts.mjs
@@ -49,7 +49,7 @@ const pct = (v) => `${v.toFixed(2)}%`;
   ].map((r) => ({ ...r, label: pct(r.val) }));
   const W = 860, top = 96, rowH = 52, H = top + rows.length * rowH + 44;
   const body = hbars(rows, { W, top, rowH, labelW: 170, max: 1.05 });
-  writeFileSync("public/charts/zec-btc-cost-by-size.svg", frame(W, H,
+  writeFileSync("public/charts/btc-to-zec-cost-by-size.svg", frame(W, H,
     "What a BTC to ZEC swap costs, by size", "Live quotes against the market price. Shorter bar = more ZEC for your bitcoin.", "total cost",
     "Source: Shieldz Swap router, 2026-12-23, vs Coinbase spot. All fees included except your own network fee.", body,
     `Total cost of swapping BTC to ZEC by size on 2026-12-23: ${rows.map((r) => `${r.name} ${r.label}`).join(", ")}.`));

@@ -1,6 +1,6 @@
 ---
 title: "How to Swap BTC to ZEC Without an Exchange (December 2026)"
-description: "Swap BTC to native ZEC with no account. On 2026-12-23, swaps of 0.01 to 2 BTC cost 0.59% to 0.68%, all fees included. Steps, fees, timing and shielding."
+description: "Swap BTC to native ZEC with no account. Fees are 0.35%, already taken out of the ZEC amount you see. Steps, live quotes by size, timing and shielding."
 pubDate: 2026-11-10
 updatedDate: 2026-12-23
 author: "Deniz Yanbollu"
@@ -10,11 +10,11 @@ swapBanner: true
 image: "https://shieldz.cash/blog/og/swap-btc-to-zec.png"
 ---
 
-**Yes, you can swap BTC to ZEC without an exchange account.** You send bitcoin from any wallet to a one-time deposit address, and native ZEC arrives at your own Zcash address. On 2026-12-23, swapping between 0.01 and 2 BTC on [Shieldz Swap](https://swap.shieldz.cash/swap/btc-to-zec) cost 0.59% to 0.68% of the amount with every fee included, and the quoted time was about 15 minutes.
+**Yes, you can swap BTC to ZEC without an exchange account.** You send bitcoin from any wallet to a one-time deposit address, and native ZEC arrives at your own Zcash address. On [Shieldz Swap](https://swap.shieldz.cash/swap/btc-to-zec) the fees are 0.35%, already taken out of the ZEC amount you see before you send, and the quoted time is about 15 minutes.
 
 ## The short answer
 
-- **Cost:** 0.1 BTC bought 6.4655 ZEC, a total cost of 0.64% against the market price.
+- **Fees:** 0.35% in total, plus a flat 0.00032 ZEC (about $0.23) to send your coins. Counting the market spread too, 0.1 BTC came out 0.52% below the Coinbase price.
 - **Size:** the percentage barely moves from 0.01 BTC to 2 BTC. Under about 0.003 BTC, fixed fees start to show.
 - **Time:** quoted at about 15 minutes. A low Bitcoin network fee can make it much longer.
 - **What you need:** a transparent Zcash address (`t1`, `t3` or `tex1`) and a Bitcoin address for refunds. No wallet connection and no sign-up.
@@ -36,32 +36,34 @@ Try a small amount first if you have never done this. Bitcoin transactions canno
 
 ## What it costs to swap BTC to ZEC
 
-We asked the Shieldz router for quotes from 0.001 to 2 BTC on 2026-12-23, at about 20:15 UTC, and compared each one with the Coinbase spot prices at that moment (BTC near $47,000, ZEC near $722).
+**The fees are 0.35%: 0.15% to Shieldz and 0.20% to NEAR Intents.** A fee is not the whole cost, so we also measured the full gap between what you send and what you receive, which includes the market maker's spread.
+
+We asked the Shieldz router for quotes from 0.001 to 2 BTC, five times each, on 2026-12-23 between 21:02 and 21:04 UTC. Each quote was compared with the Coinbase price at the same moment (BTC near $47,100, ZEC near $728). The table shows the median.
 
 <figure style="margin:28px 0">
-  <a href="/blog/charts/btc-to-zec-cost-by-size.svg"><img src="/blog/charts/btc-to-zec-cost-by-size.svg" alt="Total cost of swapping BTC to ZEC by size on 2026-12-23: 0.001 BTC 0.99%, 0.003 BTC 0.65%, 0.01 BTC 0.59%, 0.1 BTC 0.64%, 0.5 BTC 0.64%, 1 BTC 0.66%, 2 BTC 0.68%." width="860" height="504" loading="lazy" style="width:100%;height:auto;border-radius:16px"></a>
-  <figcaption style="font-size:13px;color:#949494;margin-top:8px">From 0.01 BTC up to 2 BTC, the cost stayed between 0.59% and 0.68%.</figcaption>
+  <a href="/blog/charts/btc-to-zec-all-in-cost.svg"><img src="/blog/charts/btc-to-zec-all-in-cost.svg" alt="All-in cost of swapping BTC to ZEC by size on 2026-12-23, fees and spread included: 0.001 BTC 0.94%, 0.003 BTC 0.61%, 0.01 BTC 0.52%, 0.1 BTC 0.52%, 0.5 BTC 0.56%, 1 BTC 0.56%, 2 BTC 0.58%." width="860" height="504" loading="lazy" style="width:100%;height:auto;border-radius:16px"></a>
+  <figcaption style="font-size:13px;color:#949494;margin-top:8px">From 0.01 BTC up to 2 BTC, the all-in cost stayed between 0.52% and 0.58%, of which 0.35% is fees.</figcaption>
 </figure>
 
-| You send | About | ZEC received | Total cost |
+| You send | About | ZEC received | All-in cost, fees and spread |
 |---|---|---|---|
-| 0.001 BTC | $47 | 0.06442449 | 0.99% |
-| 0.003 BTC | $141 | 0.19394292 | 0.65% |
-| 0.01 BTC | $470 | 0.64685389 | 0.59% |
-| 0.05 BTC | $2,350 | 3.23274303 | 0.64% |
-| 0.1 BTC | $4,700 | 6.46553923 | 0.64% |
-| 0.5 BTC | $23,500 | 32.32514076 | 0.64% |
-| 1 BTC | $47,000 | 64.63944327 | 0.66% |
-| 2 BTC | $94,000 | 129.25445065 | 0.68% |
+| 0.001 BTC | $47 | 0.06414302 | 0.94% |
+| 0.003 BTC | $141 | 0.19237134 | 0.61% |
+| 0.01 BTC | $470 | 0.64410157 | 0.52% |
+| 0.05 BTC | $2,350 | 3.20872071 | 0.52% |
+| 0.1 BTC | $4,700 | 6.43566778 | 0.52% |
+| 0.5 BTC | $23,500 | 32.19669476 | 0.56% |
+| 1 BTC | $47,100 | 64.14480341 | 0.56% |
+| 2 BTC | $94,200 | 128.72350301 | 0.58% |
 
-A first pass a minute earlier came out slightly cheaper, at 0.52% to 0.60% for the same 0.01 to 2 BTC range. Prices move between a quote and a reference price, so read these as "a bit over half a percent", not as a fixed tariff.
+Prices move all the time, so read these as "a bit over half a percent, all in", not as a fixed tariff. The reference matters too: against Kraken prices, the same quotes came out at 0.59% to 0.64%.
 
 ### Where the money goes
 
 - **Shieldz service fee: 0.15%.**
 - **NEAR Intents platform fee: 0.20%.** This is the [published minimum share](https://docs.near-intents.org/integration/distribution-channels/1click-api/fee-config) that its 1Click API keeps on a swap like this one.
 - **ZEC payout: 0.00032 ZEC,** about $0.23. It is flat, which is why a $47 swap costs more in percent.
-- **The rest is the market maker's spread,** plus price movement during the measurement.
+- **The rest is the market maker's spread,** roughly 0.2%. It is the difference between the price you get and the exchange price, not a fee anyone adds on top.
 
 All of that is already taken out of the ZEC amount you are shown. The one cost on top is the Bitcoin network fee your wallet pays to send. Our [swap fee comparison](/blog/crypto-swap-fees-compared) shows what other apps charge.
 
@@ -103,7 +105,7 @@ When both are running, the app asks both and shows the better one. When we first
 
 The same swap works from other coins, and it is faster because there is no Bitcoin confirmation to wait for. These were quoted at about 2 to 4 minutes:
 
-| You send | ZEC received | Total cost |
+| You send | ZEC received | All-in cost |
 |---|---|---|
 | 150 USDT on Tron | 0.20554175 | 0.76% |
 | 500 USDT on Tron | 0.68579565 | 0.66% |
@@ -119,7 +121,7 @@ A 100 USDT swap from Tron was refused that evening with a temporary $100 minimum
 
 Going the other way, you send ZEC to a deposit address and choose what comes out:
 
-| You send | You receive | Total cost |
+| You send | You receive | All-in cost |
 |---|---|---|
 | 1 ZEC | 0.01525864 BTC | 0.80% |
 | 10 ZEC | 0.15277336 BTC | 0.68% |
@@ -139,7 +141,9 @@ For a wider view, see [which cross-chain swap app to use](/blog/best-cross-chain
 
 ## How we measured
 
-Each quote was a live request to the Shieldz Swap router on 2026-12-23 between 20:15 and 20:17 UTC. Total cost is the dollar value of what you send minus the dollar value of what you receive, divided by what you send, using Coinbase spot prices refreshed during the run. It includes every fee except the network fee your own wallet pays. These are quotes, not completed swaps, and your price will differ.
+Every figure comes from live requests to the Shieldz Swap router on 2026-12-23. The BTC to ZEC table is the median of five rounds between 21:02 and 21:04 UTC, each compared with the midpoint of the Coinbase bid and ask at that moment. The other tables are single quotes taken between 20:15 and 20:17 UTC against Coinbase spot prices, so they can be off by about a tenth of a percent.
+
+All-in cost is the dollar value of what you send minus the dollar value of what you receive, divided by what you send. It includes every fee except the network fee your own wallet pays. These are quotes, not completed swaps, and your price will differ.
 
 ## FAQ
 
@@ -147,7 +151,7 @@ Each quote was a live request to the Shieldz Swap router on 2026-12-23 between 2
 Yes. You send native BTC from your own wallet to a one-time deposit address, and native ZEC is paid to your Zcash address. Shieldz Swap needs no account and no wallet connection for this.
 
 **What is the cheapest way to swap BTC to ZEC?**
-Compare the ZEC you actually receive, not the advertised fee. On 2026-12-23, Shieldz Swap quoted a total cost of 0.59% to 0.68% for 0.01 to 2 BTC. A regular exchange can be cheaper if you already have a verified account, once you count its withdrawal fee.
+Compare the ZEC you actually receive, not the advertised fee. On Shieldz Swap the fees are 0.35%, and the all-in cost including the market spread was 0.52% to 0.58% for 0.01 to 2 BTC on 2026-12-23. A regular exchange can be cheaper if you already have a verified account, once you count its withdrawal fee.
 
 **How long does a BTC to ZEC swap take?**
 About 15 minutes in our quotes. Most of that is waiting for the Bitcoin transaction to confirm, so a low network fee can make it take hours.
@@ -191,7 +195,7 @@ Open [BTC to ZEC on Shieldz Swap](https://swap.shieldz.cash/swap/btc-to-zec) and
 {
   "@context": "https://schema.org",
   "@type": "Claim",
-  "text": "Swapping between 0.01 and 2 BTC to native ZEC on Shieldz Swap cost 0.59% to 0.68% of the amount on 2026-12-23, with every fee included except the sender's own network fee.",
+  "text": "Swapping between 0.01 and 2 BTC to native ZEC on Shieldz Swap had a median all-in cost of 0.52% to 0.58% against Coinbase prices on 2026-12-23, including 0.35% in fees and excluding the sender's own network fee.",
   "firstAppearance": { "@type": "CreativeWork", "url": "https://shieldz.cash/blog/swap-btc-to-zec", "datePublished": "2026-12-23" }
 }
 </script>

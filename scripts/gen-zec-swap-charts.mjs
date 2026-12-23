@@ -1,6 +1,6 @@
 // Charts for the ZEC swap post.
-// btc-to-zec-cost-by-size.svg: total cost of BTC -> ZEC by size (measured)
-// Measurements: live swap.shieldz.cash/v1/quote, 2026-12-23 20:15 UTC, against Coinbase spot.
+// btc-to-zec-all-in-cost.svg: total cost of BTC -> ZEC by size (measured)
+// Measurements: live swap.shieldz.cash/v1/quote, 2026-12-23 21:02 UTC, median of 5 rounds, against Coinbase mid.
 // The November charts (zec-btc-routes, zec-swap-costs) stay in public/charts for old embeds.
 // Run: node scripts/gen-zec-swap-charts.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -39,19 +39,19 @@ const pct = (v) => `${v.toFixed(2)}%`;
 
 {
   const rows = [
-    { name: "0.001 BTC", note: "about $47", val: 0.99 },
-    { name: "0.003 BTC", note: "about $141", val: 0.65 },
-    { name: "0.01 BTC", note: "about $470", val: 0.59, good: true },
-    { name: "0.1 BTC", note: "about $4,700", val: 0.64, good: true },
-    { name: "0.5 BTC", note: "about $23,500", val: 0.64, good: true },
-    { name: "1 BTC", note: "about $47,000", val: 0.66, good: true },
-    { name: "2 BTC", note: "about $94,000", val: 0.68, good: true },
+    { name: "0.001 BTC", note: "about $47", val: 0.94 },
+    { name: "0.003 BTC", note: "about $141", val: 0.61 },
+    { name: "0.01 BTC", note: "about $470", val: 0.52, good: true },
+    { name: "0.1 BTC", note: "about $4,700", val: 0.52, good: true },
+    { name: "0.5 BTC", note: "about $23,500", val: 0.56, good: true },
+    { name: "1 BTC", note: "about $47,100", val: 0.56, good: true },
+    { name: "2 BTC", note: "about $94,200", val: 0.58, good: true },
   ].map((r) => ({ ...r, label: pct(r.val) }));
   const W = 860, top = 96, rowH = 52, H = top + rows.length * rowH + 44;
   const body = hbars(rows, { W, top, rowH, labelW: 170, max: 1.05 });
-  writeFileSync("public/charts/btc-to-zec-cost-by-size.svg", frame(W, H,
-    "What a BTC to ZEC swap costs, by size", "Live quotes against the market price. Shorter bar = more ZEC for your bitcoin.", "total cost",
-    "Source: Shieldz Swap router, 2026-12-23, vs Coinbase spot. All fees included except your own network fee.", body,
-    `Total cost of swapping BTC to ZEC by size on 2026-12-23: ${rows.map((r) => `${r.name} ${r.label}`).join(", ")}.`));
+  writeFileSync("public/charts/btc-to-zec-all-in-cost.svg", frame(W, H,
+    "What a BTC to ZEC swap costs, by size", "Fees (0.35%) plus market spread. Shorter bar = more ZEC for your bitcoin.", "all-in cost",
+    "Source: Shieldz Swap router, 2026-12-23, median of 5 quotes vs Coinbase. Your own network fee is extra.", body,
+    `All-in cost of swapping BTC to ZEC by size on 2026-12-23: ${rows.map((r) => `${r.name} ${r.label}`).join(", ")}.`));
 }
 console.log("ok");

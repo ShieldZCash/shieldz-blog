@@ -58,6 +58,8 @@ What stands out:
 - **Tron USDT now has two routes.** Since 14 October, Shieldz asks both Chainflip and NEAR Intents for every Tron USDT quote. At $1M, Chainflip delivered 999,477 USDT on Ethereum against NEAR Intents' 998,473: a $1,000 difference on one swap, in exchange for about 13 minutes instead of 1.5. The app shows both, so you choose.
 - **The size above $500,000 matters.** Our fee drops to 0.05% at $500,000. The router checks that against its own live price, and a stablecoin worth $0.9998 can put exactly 500,000 tokens just under the line. Send $510,000 rather than $500,000, or check that the service fee line reads 0.05%.
 
+**Update, December 29, 2026:** Tron USDT to Ethereum USDC now quotes up to $2,000,000 in one swap. See the [new Tron quotes from $1,000 to $3 million](/blog/move-large-usdt-tron-to-usdc-ethereum).
+
 ## How to move $1M of stablecoins, step by step
 
 1. **Quote the full amount first.** Open the pair on [swap.shieldz.cash](https://swap.shieldz.cash/swap?from=ETH.USDT-0xdAC17F958D2ee523a2206206994597C13D831ec7&to=ETH.USDC-0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&amount=1000000) and enter the exact size. You don't need to connect a wallet. Every route that can take the trade shows what it delivers, how long it takes, and the service fee.

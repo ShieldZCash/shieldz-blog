@@ -1,14 +1,14 @@
 ---
 title: "How to Swap a Large Amount of Bitcoin Without an Exchange: 1 to 100 BTC Tested"
 seoTitle: "Swap a Large Amount of Bitcoin Without an Exchange (Tested)"
-description: "We quoted 1 to 100 BTC into USDC and USDT from self-custody. Up to 20 BTC priced near market, 30 was our ceiling, and 100 needs THORChain or an OTC desk."
+description: "We quoted 1 to 100 BTC into USDC and USDT from self-custody. Up to 20 BTC priced near market, 35 was our ceiling, and 100 needs THORChain or an OTC desk."
 pubDate: 2026-12-29
 author: "Deniz Yanbollu"
 tags: ["large bitcoin swap", "btc to usdc", "btc to usdt", "self custody", "hardware wallet", "data"]
 eyebrow: "Data"
 ---
 
-**You can swap up to about 30 BTC (roughly $1.4 million) from your own wallet into USDC or USDT in one go, without an exchange account. On December 29, 2026, swaps of 10 and 20 BTC were quoted within 0.2% of the market price. At 40 BTC and above, Shieldz Swap had no quote, and the realistic options were THORChain or an OTC desk.**
+**You can swap up to about 35 BTC (roughly $1.7 million) from your own wallet into USDC or USDT in one go, without an exchange account. On December 29, 2026, swaps of 10 and 20 BTC were quoted within 0.2% of the market price. At 40 BTC and above, Shieldz Swap had no quote, and the realistic options were THORChain or an OTC desk.**
 
 "<a href="https://www.reddit.com/r/ledgerwallet/comments/1b68ke8/how_could_i_swap_a_large_amount_of_bitcoin/" rel="nofollow noopener" target="_blank">How could I swap a large amount of bitcoin without using a centralised exchange and without being scammed?</a>" is a real question from a Ledger owner on Reddit. The replies named a few protocols, but nobody gave a price, a size limit or a safe procedure. This guide gives all three.
 
@@ -19,8 +19,8 @@ eyebrow: "Data"
 | Amount | What we would do | Why |
 |---|---|---|
 | Up to 20 BTC | One swap into USDC or USDT | Quotes were within 0.2% of market on every pair we tested |
-| 20 to 30 BTC | One swap, but compare THORChain too | Only one of our routes quoted, at about 0.37% to 0.60% below market |
-| 30 to 100 BTC | THORChain, several smaller swaps over time, or an OTC desk | We had no quote from 40 BTC up |
+| 20 to 35 BTC | One swap, but compare THORChain too | Only one of our routes quoted, at about 0.37% to 0.60% below market |
+| 35 to 100 BTC | THORChain, several smaller swaps over time, or an OTC desk | We had no quote from 40 BTC up |
 | Over 100 BTC | Talk to OTC desks first | We didn't test beyond 100 BTC |
 | Any amount, if you need dollars in a bank | A regulated desk or exchange | A swap can only pay out in crypto |
 
@@ -74,18 +74,18 @@ eyebrow: "Data"
 
 How to read these tables:
 
-- **They are quotes, not completed swaps.** Chainflip's headline is an estimate, so your result depends on the price when your bitcoin confirms. A figure slightly above market is not free money.
+- **They are quotes, not completed swaps.** Chainflip's headline is an estimate, so your result depends on the price when your bitcoin confirms. **Plan for a real cost nearer 0.4% on Chainflip.** <a href="https://defillama.com/research/spotlight/thorchain-cross-chain-btc-to-eth-swap-cost" rel="nofollow noopener" target="_blank">DefiLlama's study of 2,741 BTC to ETH swaps</a> put the typical Chainflip swap at 0.53%, about 0.13% of it beyond fees. With our lower fee, that points to roughly 0.4%. The study covers a different pair and mostly smaller swaps.
 - **THORChain's figures have no app fee added.** Most apps that use it charge one, so the comparison favours THORChain.
 - **Stablecoins are valued at their market price,** about $0.9998 for USDC and $0.9989 for USDT on <a href="https://api.kraken.com/0/public/Ticker?pair=USDCUSD,USDTZUSD" rel="nofollow noopener" target="_blank">Kraken</a> at the time.
 - **Liquidity moves.** We repeated 10, 20 and 30 BTC a few minutes later and got the same picture. Tomorrow could be different.
 
 ## Where does the liquidity run out?
 
-**Our largest single quote was 30 BTC into USDC on Ethereum or USDT on Tron, and 25 BTC into USDT on Ethereum.** We didn't test between 30 and 40 BTC, so the exact limit is somewhere in that gap.
+**Our largest single quote was 35 BTC into USDC on Ethereum or USDT on Tron, and 25 BTC into USDT on Ethereum.** The main test reached 30 BTC. We checked 35 BTC separately: USDC quoted at 17:51 and 18:15 UTC, while USDT on Tron failed at 17:52 and quoted at 18:15. That is how quickly the limit moves.
 
 <figure style="margin:28px 0">
   <a href="/blog/charts/large-btc-swap-limits-dec-2026.svg"><img src="/blog/charts/large-btc-swap-limits-dec-2026.svg" alt="Largest single Bitcoin swap that got a quote on 2026-12-29: SideShift BTC to USDC 1.25 BTC, Shieldz Swap BTC to USDT on Ethereum 25 BTC, Shieldz Swap BTC to USDC 30 BTC, Shieldz Swap BTC to USDT on Tron 30 BTC, THORChain 100 BTC, the largest size tested." width="860" height="370" loading="lazy" style="width:100%;height:auto;border-radius:16px" /></a>
-  <figcaption style="font-size:13px;color:#949494;margin-top:8px">Sizes tested on Shieldz and THORChain: 1, 10, 11, 15, 20, 25, 30, 40, 50 and 100 BTC. SideShift's figure is the maximum shown on its own page.</figcaption>
+  <figcaption style="font-size:13px;color:#949494;margin-top:8px">Sizes tested on Shieldz and THORChain: 1, 10, 11, 15, 20, 25, 30, 40, 50 and 100 BTC. SideShift's figure is the maximum shown on its own page. Later checks also got 35 BTC into USDC and into USDT on Tron.</figcaption>
 </figure>
 
 What each route did as the amount grew:
@@ -142,7 +142,7 @@ Ready to check your size? Get a live quote for [BTC to USDC](https://swap.shield
 |---|---|---|
 | Can the issuer freeze it? | Yes. Circle's terms let it <a href="https://www.circle.com/legal/usdc-terms" rel="nofollow noopener" target="_blank">block addresses</a> it links to illegal activity | Yes. Tether's terms let it <a href="https://tether.to/en/legal/" rel="nofollow noopener" target="_blank">freeze tokens</a>, and it helped <a href="https://tether.io/news/tether-supports-freeze-of-more-than-344-million-in-usdt-in-coordination-with-ofac-and-u-s-law-enforcement/" rel="nofollow noopener" target="_blank">freeze $344 million</a> in April 2026 |
 | Can you redeem it directly for dollars? | Not as an individual: Circle Mint is <a href="https://www.circle.com/usdc" rel="nofollow noopener" target="_blank">for institutions only</a> | Check Tether's current terms for your country |
-| Largest single quote in our test | 30 BTC (Ethereum) | 30 BTC (Tron), 25 BTC (Ethereum) |
+| Largest single quote in our test | 35 BTC (Ethereum) | 35 BTC (Tron), 25 BTC (Ethereum) |
 
 With seven figures in one stablecoin, you depend on one issuer. Holding two is a simple way to reduce that risk.
 
@@ -161,7 +161,7 @@ For a large amount, keep proof of where the coins came from, such as old exchang
 | Account and ID check | No account | Yes |
 | Pays out dollars to a bank | No | Usually |
 | Who holds the coins during the trade | The protocol, for minutes to hours | Depends on the desk's settlement terms |
-| Typical size | Up to 30 BTC on our routes when tested | Kraken's desk reportedly starts at <a href="https://www.analyticsinsight.net/cryptocurrency-analytics-insight/how-to-swap-100k-in-crypto-without-a-centralized-exchange-aggregators-rfq-and-otc-compared" rel="nofollow noopener" target="_blank">about $100,000</a> |
+| Typical size | Up to 35 BTC on our routes when tested | Kraken's desk reportedly starts at <a href="https://www.analyticsinsight.net/cryptocurrency-analytics-insight/how-to-swap-100k-in-crypto-without-a-centralized-exchange-aggregators-rfq-and-otc-compared" rel="nofollow noopener" target="_blank">about $100,000</a> |
 | Who you deal with | Software | <a href="https://support.kraken.com/articles/360021967711-introducing-the-kraken-otc-desk" rel="nofollow noopener" target="_blank">A trading team</a> |
 
 Trezor owners can also reach <a href="https://trezor.io/guides/sending-receiving-staking-funds/trading-crypto-in-trezor-suite/trade-crypto-in-trezor-suite" rel="nofollow noopener" target="_blank">large over-the-counter trades</a> from inside Trezor Suite. For other pairs and the fee tiers, see our [large crypto swaps data](/blog/large-crypto-swaps).
@@ -183,10 +183,10 @@ At this size, speak to a tax adviser before you swap, not after. This article is
 ## FAQ
 
 **What is the best way to swap a large amount of Bitcoin without an exchange?**
-Quote the full amount on a non-custodial cross-chain swap, send a small test first, then sign the deposit from your own wallet. On December 29, 2026, Shieldz Swap quoted single swaps up to 30 BTC into USDC. Above that, THORChain quoted up to the 100 BTC we tested, and an OTC desk is the other option.
+Quote the full amount on a non-custodial cross-chain swap, send a small test first, then sign the deposit from your own wallet. On December 29, 2026, Shieldz Swap quoted single swaps up to 35 BTC into USDC. Above that, THORChain quoted up to the 100 BTC we tested, and an OTC desk is the other option.
 
 **Can I swap 10 BTC to USDT or USDC in one transaction?**
-Yes. In our test, 10 BTC returned 479,634 USDC on Ethereum or 480,286 USDT on Tron, within 0.2% of the market price. The estimated time was 17 to 22 minutes.
+Yes. In our test, 10 BTC returned 479,634 USDC on Ethereum or 480,286 USDT on Tron, within 0.2% of the market price. Allow for a real cost nearer 0.4%, because these are quotes. The estimated time was 17 to 22 minutes.
 
 **Can I swap 100 BTC without an exchange?**
 Not in one swap on Shieldz when we tested: nothing quoted at 40, 50 or 100 BTC. THORChain quoted 100 BTC, with an estimated time of about 4 to 12 hours depending on the stablecoin. For that size, compare it with a regulated OTC desk.
@@ -207,7 +207,7 @@ Often, yes. HMRC counts exchanging one token for a different one as a disposal, 
 {
   "@context": "https://schema.org",
   "@type": "Claim",
-  "text": "On December 29, 2026, Shieldz Swap quoted single swaps of up to 30 BTC into USDC on Ethereum or USDT on Tron, and returned no quote at 40, 50 or 100 BTC.",
+  "text": "On December 29, 2026, Shieldz Swap quoted single swaps of up to 35 BTC into USDC on Ethereum or USDT on Tron, and returned no quote at 40, 50 or 100 BTC.",
   "firstAppearance": {
     "@type": "CreativeWork",
     "url": "https://shieldz.cash/blog/swap-large-amount-of-bitcoin-without-exchange",

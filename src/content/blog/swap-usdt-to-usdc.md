@@ -60,6 +60,8 @@ Tron has no native USDC, so USDT on Tron always becomes USDC on another chain. T
 
 At $500 NEAR Intents delivered the most; from $5,000 Chainflip took over for every destination it serves, and at $50,000 it was the only route that quoted Ethereum, Solana and Arbitrum. Chainflip doesn't serve Base, so there Relay won. Start here: [500 USDT on Tron to USDC on Ethereum](https://swap.shieldz.cash/swap?from=TRON.USDT-TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t&to=ETH.USDC-0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&amount=500), or change the destination on the form.
 
+Moving more than $50,000? See our [$100,000 to $3 million test from Tron to Ethereum](/blog/move-large-usdt-tron-to-usdc-ethereum).
+
 ## USDT on Ethereum (ERC-20) to USDC
 
 On Ethereum you can stay on the same chain or receive USDC elsewhere for about the same price:

@@ -85,6 +85,8 @@ If you already have a verified account on a large exchange and you are swapping 
 3. **Check that the route is up.** A halted protocol is a refunded or delayed swap.
 4. **Start small** on an app you have not used before.
 
+Swapping native Bitcoin and unsure about THORChain? See [THORChain alternatives for native BTC swaps](https://shieldz.cash/blog/thorchain-alternatives-native-bitcoin-swaps), with live quotes and the 2026 hacks.
+
 ## FAQ
 
 **What is the best cross-chain swap app?**

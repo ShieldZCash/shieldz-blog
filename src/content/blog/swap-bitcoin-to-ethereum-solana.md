@@ -83,6 +83,8 @@ The full list of risks is in the [risk disclosure](https://swap.shieldz.cash/ris
 
 Going from bitcoin to Zcash instead? See [how to swap BTC to ZEC without an exchange](/blog/swap-btc-to-zec), with live costs by size.
 
+Choosing between protocols? We compare the [THORChain alternatives for native Bitcoin](https://shieldz.cash/blog/thorchain-alternatives-native-bitcoin-swaps) on status, 2026 hacks and same-minute quotes.
+
 ## FAQ
 
 **Can I swap Bitcoin to Ethereum without an exchange?**

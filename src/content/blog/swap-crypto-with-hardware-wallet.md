@@ -105,6 +105,8 @@ Yes. You can receive on any of the chains Shieldz routes by entering an address 
 **Which hardware wallet supports the most chains on Shieldz?**
 Ledger: EVM chains, Bitcoin, Solana, Tron, Zcash, XRP, Litecoin, Dogecoin, Bitcoin Cash, Dash, Polkadot and NEAR. Trezor and Keystone each cover nine families.
 
+Moving a large balance? See [what 1 to 100 BTC costs to swap from self-custody](/blog/swap-large-amount-of-bitcoin-without-exchange), and where the liquidity runs out.
+
 ## Try it
 
 Open [swap.shieldz.cash](https://swap.shieldz.cash), get a quote without connecting anything, and connect your Ledger, Trezor or Keystone when you are ready to sign. The full list of supported wallets is on the [wallets page](https://swap.shieldz.cash/wallets).

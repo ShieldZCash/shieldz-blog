@@ -105,6 +105,8 @@ It depends on the pair and on what the protocols hold that moment. In our test, 
 **Is Shieldz Swap custodial?**
 No. You sign the deposit from your own wallet, and the protocol delivers to the address you choose. Shieldz never holds your funds.
 
+Moving bitcoin from cold storage? We tested [swaps of 1 to 100 BTC into USDC and USDT](/blog/swap-large-amount-of-bitcoin-without-exchange), including the sizes where no route quoted.
+
 ## Try it
 
 Open [swap.shieldz.cash](https://swap.shieldz.cash) and enter the swap you are planning, at full size. You don't need to connect a wallet to see every route, the all-in amount you would receive, and the 0.05% fee line.

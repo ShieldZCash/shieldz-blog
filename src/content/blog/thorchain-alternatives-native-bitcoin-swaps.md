@@ -308,6 +308,8 @@ Instant exchanges take your deposit into their own wallets and send back the oth
 
 Found a mistake? Tell us on <a href="https://discord.gg/8AmvrMmvMp" rel="nofollow noopener" target="_blank">Discord</a> and we'll correct it here.
 
+For larger amounts, see our [1 to 100 BTC test into USDC and USDT](/blog/swap-large-amount-of-bitcoin-without-exchange).
+
 ## FAQ
 
 **What is the best THORChain alternative for native Bitcoin swaps?**
